@@ -26,11 +26,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "6518f8639551b5fb50d68f456e8b949a13f9a8ec589c8cb1b200e4f43825f7c7"
+      "sha256": "34aafae3f6ad5c3ef236d35c2c5851330e6ae33f59ff63a5f2dd63c8e0b2c398"
     },
     {
       "path": "SKILL.md",
-      "sha256": "1ecff9ec28de8d4e33b8caa2cb31e581326112a06b5f01f9012315caa709e412"
+      "sha256": "bbdab433910481a6cd84767c50c491f8f81a50d221b9b5ee07d40e8fe683c15a"
     },
     {
       "path": "agents/openai.yaml",
@@ -242,7 +242,7 @@
     },
     {
       "path": "docs/demo/demo.css",
-      "sha256": "fe0cc95707f683c90b120c209efa71b4de7cfe02c84f1d4219655dd77ca1a943"
+      "sha256": "3401e6095daee201df04bc75890a880be22af745c203480c0b520e79a6ecc9c6"
     },
     {
       "path": "docs/demo/demo.js",
@@ -250,7 +250,7 @@
     },
     {
       "path": "docs/demo/index.html",
-      "sha256": "956c920784d23f5062e452ea78c431f7d9f75b02c0533b8b33b9d7477cefb822"
+      "sha256": "fa448f033406eed51d206ec9792940ff9d130c8ff6f550af74ab2feaa18f40b1"
     },
     {
       "path": "docs/demo/media/current-knowledge.jpg",
@@ -390,7 +390,7 @@
     },
     {
       "path": "references/09-user-guide.md",
-      "sha256": "7b19a4d7bee56de46b6e7ab039e94ed101dc2ee997211b7dc335774d0500fec4"
+      "sha256": "29ec59923ea4de562d654795748b1c5f66e86067db5f60b29ef8ab884c020422"
     },
     {
       "path": "references/10-providers-and-avatar.md",
@@ -414,7 +414,7 @@
     },
     {
       "path": "references/15-defaults-and-examples.md",
-      "sha256": "7d8e353c2b4ac4ccfab476c249883a50ea6c5103627d1bc9c50ffa4fa85a9fbd"
+      "sha256": "6b2c7ca86fa7ab4452ff1805e4e494af83d42bb63c7e3dbde9d55c67cfb093a7"
     },
     {
       "path": "references/runtime.md",
@@ -605,6 +605,10 @@
       "sha256": "d33365db1025a363d7ba93ca3d2e7129b969073f616b638825555c2a89998dd7"
     },
     {
+      "path": "tests/evidence/v1.9.1-presentation.json",
+      "sha256": "98a814154505eca496c2babd0d69847539c4e129c90f6d5154ba15b360dbcd4b"
+    },
+    {
       "path": "tests/run_checks.py",
       "sha256": "d8033ceb39dc1e40d06e5a01bb964725882f07c937d7c6a40751f3a664c8d13e"
     },
@@ -646,7 +650,7 @@
     },
     {
       "path": "使用与验证.txt",
-      "sha256": "29fe46b4f0aae6396878210ec0e182be4bbefbfda74a7d7860a1a37c0069b9a8"
+      "sha256": "7eee354e428230f80cbceb9d0bde96be088f6353a6de4917326d520c706c4e05"
     },
     {
       "path": "安装环境.cmd",
@@ -662,7 +666,7 @@
     },
     {
       "path": "验收记录.json",
-      "sha256": "1424a2d4acec53c0e5932d18de7431dd9685589fe093858beca8643d35c1e970"
+      "sha256": "398b48161371dd29d91a55fdf4545b242006df8f9aa8929e439293e32317d10f"
     }
   ]
 }

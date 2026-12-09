@@ -1,9 +1,9 @@
 {
   "skill": "knowledge-to-video",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "date": "2026-12-09",
   "platformTested": "macOS Apple Silicon",
-  "currentEvidence": "tests/evidence/v1.9-generic-skill.json",
+  "currentEvidence": "tests/evidence/v1.9.1-presentation.json",
   "summary": {
     "status": "pass",
     "skillFormat": "pass",
@@ -110,5 +110,14 @@
     "tests/evidence/v1.8-production-contract.json",
     "tests/evidence/v1.3-mvp-checks.json",
     "tests/evidence/v1.1-checks.json"
-  ]
+  ],
+  "productionEvidence": "tests/evidence/v1.9-generic-skill.json",
+  "summaryEvidenceVersion": "1.9.0",
+  "presentationUpdate": {
+    "status": "pass",
+    "originalCoverRestored": true,
+    "sixStepTutorial": true,
+    "desktopAndMobilePreview": "pass",
+    "scope": "presentation and documentation only"
+  }
 }

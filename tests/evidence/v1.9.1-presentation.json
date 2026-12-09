@@ -1,0 +1,82 @@
+{
+  "version": "1.9.1",
+  "date": "2026-12-09",
+  "scope": "Restore original cover and presentation; structure user tutorials. Production rules, model defaults and rendering code unchanged.",
+  "originalPresentation": {
+    "sourceCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6",
+    "cover": "docs/readme/lesson2-overview.jpg",
+    "coverSHA256": "8c8d28acf80dc42220b9cbe6faaaf69699e994621fab3874a2a3b110b8dc2a58",
+    "badges": "docs/readme/badges.svg",
+    "badgesSHA256": "3a79e594872d93404146cba7b115326eb35ea9a09667b64644a4801cb12c7280",
+    "sameBytesAsOriginal": true,
+    "restoredSections": [
+      "项目亮点",
+      "教师和学生怎样开始",
+      "开始使用",
+      "案例画廊",
+      "核心制作方法",
+      "编辑与导出",
+      "交付目录",
+      "如何验证",
+      "运行条件与当前范围",
+      "仓库结构",
+      "参考与致谢"
+    ]
+  },
+  "tutorial": {
+    "guide": "references/09-user-guide.md",
+    "steps": [
+      "准备材料",
+      "安装检查",
+      "制作样片",
+      "确认续做",
+      "修改配置",
+      "逐点导出"
+    ],
+    "perStep": "action, copyable prompt, expected result",
+    "configurationGuide": "references/15-defaults-and-examples.md"
+  },
+  "documents": [
+    {
+      "file": "README.md",
+      "headings": 29,
+      "checkedLinks": 55
+    },
+    {
+      "file": "references/09-user-guide.md",
+      "headings": 11,
+      "checkedLinks": 15
+    },
+    {
+      "file": "references/15-defaults-and-examples.md",
+      "headings": 7,
+      "checkedLinks": 16
+    }
+  ],
+  "browser": {
+    "pageErrors": [],
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "noHorizontalOverflow": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "noHorizontalOverflow": true
+      }
+    ],
+    "taskGeneration": true,
+    "taskBriefDownload": true,
+    "markdownPreviewDocuments": 3,
+    "imageLoadAndAnchorChecks": "pass"
+  },
+  "skillFormat": "pass",
+  "productionEvidence": "tests/evidence/v1.9-generic-skill.json",
+  "limits": [
+    "Local Markdown preview approximates GitHub styling; actual GitHub layout may vary.",
+    "No new course rendering or classroom-effect validation; existing production evidence retained."
+  ],
+  "status": "pass"
+}
