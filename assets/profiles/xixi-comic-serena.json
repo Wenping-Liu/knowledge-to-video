@@ -8,7 +8,7 @@
     "#F07846",
     "#82B8CB"
   ],
-  "style": "参考已确认样片：粗墨线漫画物件、浅色纸张、橙黄强调；对象演示为主，画面只留短定义、关键词和案例必要数据",
+  "style": "纸白底精细矢量物件动画 连续场景与机械联动 知识视频与曦曦分轨",
   "opening": "大家好，我是曦曦，今天我们要学习……",
   "closing": "本节课我们学习了……，它就是……。本节课的学习就到这里了，同学们再见。",
   "narrationSubtitles": false,
@@ -29,6 +29,13 @@
     "speed": 1.0
   },
   "maxIdleSeconds": 5,
-  "referenceStyle": "第二课样片：文字怎样变成模型的输入（Serena版），白底漫画物件与少量关键词",
-  "screenTextMode": "keywords-and-data"
+  "referenceStyle": "用户提供的沐曦知识点参考视频与2-1最终合成参考",
+  "screenTextMode": "keywords-and-data",
+  "subtitlePolicy": {
+    "punctuation": false,
+    "maxChars": 20,
+    "preferredChars": 16
+  },
+  "separateAvatar": true,
+  "defaultExportMode": "knowledge"
 }

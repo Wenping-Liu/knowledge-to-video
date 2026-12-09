@@ -4,13 +4,16 @@ from pathlib import Path
 from lib.project_data import read,write,validate,probe,tool,fingerprint,sha,bytes_for,render_fingerprint,content_fingerprint
 from lib.timeline import slug,cues
 
-def check_video(path,root,expected=None):
+def check_video(path,root,expected=None,alpha=False):
     info=probe(path,root);streams=info.get('streams',[]);video=next((s for s in streams if s['codec_type']=='video'),None);audio=next((s for s in streams if s['codec_type']=='audio'),None);errors=[]
-    if not video or video.get('codec_name')!='h264':errors.append('缺少H.264视频')
-    if not audio or audio.get('codec_name')!='aac':errors.append('缺少AAC音频')
+    if not video or video.get('codec_name')!=('vp9' if alpha else 'h264'):errors.append('缺少H.264视频')
+    if not audio or audio.get('codec_name')!=('opus' if alpha else 'aac'):errors.append('缺少AAC音频')
     duration=float(info.get('format',{}).get('duration',0))
     if expected and abs(duration-expected)>.15:errors.append('成片时长与工程不一致')
     ff=tool('ffmpeg',root)
+    if alpha:
+        pixels=subprocess.check_output([ff,'-v','error','-c:v','libvpx-vp9','-i',str(path),'-frames:v','1','-vf','alphaextract','-f','rawvideo','-pix_fmt','gray','-'])
+        if not pixels or min(pixels)>0 or max(pixels)==0:errors.append('透明轨未检测到有效Alpha通道')
     subprocess.run([ff,'-v','error','-xerror','-nostdin','-i',str(path),'-f','null','-'],check=True,capture_output=True)
     raw=subprocess.check_output([ff,'-v','error','-nostdin','-i',str(path),'-vn','-f','f32le','-ar','8000','-ac','1','-']);samples=array.array('f');samples.frombytes(raw)
     if __import__('sys').byteorder!='little':samples.byteswap()
@@ -41,7 +44,7 @@ def report(path,require_audio=False,delivery=False):
         try:cues(p)
         except (KeyError,ValueError,TypeError) as e:errors.append('字幕：'+str(e))
     if delivery:
-        delivery_root=root.parent;main=delivery_root/(slug(p['title'])+'.mp4');record=delivery_root/'资料与来源/渲染记录.json'
+        delivery_root=root.parent;composite=p.get('export',{}).get('mode')=='composite';main=delivery_root/(slug(p['title'])+('-合成版.mp4' if composite else '.mp4'));record=delivery_root/('资料与来源/合成渲染记录.json' if composite else '资料与来源/渲染记录.json')
         if not main.exists():errors.append('缺少主成片')
         elif not record.exists():errors.append('缺少当前渲染记录')
         else:
@@ -53,7 +56,7 @@ def report(path,require_audio=False,delivery=False):
             elif p.get('teaching'):errors.append('缺少绑定画面代码与素材的渲染指纹，请重新导出')
             else:warnings.append('旧渲染记录未绑定代码/素材内容；仅核对旧版工程字段')
             details['video']=check_video(main,root,sum(s['duration'] for s in p['scenes']));errors+=details['video']['errors']
-        required=['可编辑工程/编辑器.html','使用说明.txt','剪映素材/无旁白字幕版.mp4','剪映素材/字幕.srt','剪映素材/分镜旁白.txt','资料与来源/交付清单.json']
+        required=['可编辑工程/编辑器.html','使用说明.txt',('剪映素材/当前导出-含字幕.mp4' if p.get('export',{}).get('captions') else '剪映素材/无旁白字幕版.mp4'),'剪映素材/字幕.srt','剪映素材/分镜旁白.txt','资料与来源/交付清单.json']
         for rel in required:
             if not (delivery_root/rel).is_file():errors.append('交付缺文件：'+rel)
         for i,s in enumerate(p['scenes']):

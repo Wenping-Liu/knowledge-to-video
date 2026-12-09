@@ -14,6 +14,27 @@ def apply_tempo(raw,factor,root):
     if factor==1:return raw
     return subprocess.check_output([tool('ffmpeg',root),'-v','error','-nostdin','-i','pipe:0','-af',f'atempo={factor:g}','-ar','24000','-ac','1','-c:a','pcm_s16le','-f','wav','pipe:1'],input=raw)
 
+def mlx_complete_generation(engine,mx,**kwargs):
+    """CustomVoice generates one unpadded sequence; codec 0 is valid speech.
+
+    Some mlx-audio versions count only positive first-codebook IDs as valid
+    length, cutting one 80 ms frame from the END for every zero anywhere in
+    the sequence. Preserve the full decoded waveform for this unpadded call.
+    Restore the decoder even on failure; synthesis is protected by _LOCK.
+    """
+    original=engine.speech_tokenizer.decode;checks=[]
+    def complete(codes):
+        audio,reported=original(codes)
+        if codes.shape[0]!=1 or bool(mx.any(codes<0).item()):
+            raise ValueError('CustomVoice应返回单条无填充的有效声音编码')
+        mx.eval(audio,reported)
+        total=int(audio.shape[-1]);reported_samples=int(reported[0])
+        checks.append({'codecFrames':int(codes.shape[1]),'zeroCodecIds':int((codes[...,0]==0).sum().item()),'reportedSamples':reported_samples,'preservedSamples':total,'restoredSamples':max(0,total-reported_samples)})
+        return audio,mx.array([total],dtype=mx.int32)
+    engine.speech_tokenizer.decode=complete
+    try:return list(engine.generate_custom_voice(**kwargs)),checks
+    finally:engine.speech_tokenizer.decode=original
+
 def synthesize(text,voice,root):
     if not text.strip() or len(text)>3000:raise ValueError('每段旁白须为1–3000字')
     backend=voice.get('backend','mlx');speed=tempo_factor(voice.get('speed',1));cfg=settings(root)
@@ -46,7 +67,7 @@ def synthesize(text,voice,root):
             engine=_ENGINES[key]
             if getattr(engine.config,'tts_model_size',None)=='0b6':raise ValueError('需要1.7B，检测到0.6B模型')
             mx.random.seed(int(voice.get('seed',42)));limit=max(1000,min(14000,len(text)*8))
-            results=list(engine.generate_custom_voice(text=text,speaker='Serena',language=voice.get('language','Chinese'),instruct=voice.get('instruction',''),temperature=voice.get('temperature',.65),max_tokens=limit,verbose=False))
+            results,decode_checks=mlx_complete_generation(engine,mx,text=text,speaker='Serena',language=voice.get('language','Chinese'),instruct=voice.get('instruction',''),temperature=voice.get('temperature',.65),max_tokens=limit,verbose=False)
             if not results:raise RuntimeError('没有生成语音')
             if any(isinstance(getattr(x,'token_count',None),int) and x.token_count>=limit for x in results):raise RuntimeError('达到生成长度限制，请拆分此镜头')
             audio=np.concatenate([np.asarray(x.audio) for x in results]);sr=results[0].sample_rate
@@ -62,10 +83,14 @@ def synthesize(text,voice,root):
             audio=np.asarray(waves[0])
         else:raise ValueError('配音backend支持mlx或qwen；不自动替换供应商')
     if not audio.size or not np.isfinite(audio).all() or float(np.sqrt(np.mean(audio**2)))<.0001:raise RuntimeError('配音为空、无效或仅有静音')
+    # Keep a short genuine post-roll after the fully decoded voice.
+    audio=np.concatenate([audio,np.zeros(round(sr*.20),dtype=audio.dtype)])
     stream=io.BytesIO()
     with wave.open(stream,'wb') as w:w.setparams((1,2,int(sr),0,'NONE','not compressed'));w.writeframes(np.int16(np.clip(audio,-1,1)*32767).tobytes())
     raw=normalize(apply_tempo(stream.getvalue(),speed,root),root)
     result=bind_audio(raw,text,voice,{'type':'local-tts','backend':backend,'modelFamily':voice['modelFamily'],'speaker':'Serena','seed':voice.get('seed',42),'temperature':voice.get('temperature',.65),'modelConfigHash':sha((model/'config.json').read_bytes())})
+    if backend=='mlx':result['provenance']['decoderLengthChecks']=decode_checks
+    result['provenance']['postRollSeconds']=.20
     if speed!=1:result['provenance']['tempo']={'method':'ffmpeg-atempo','factor':speed,'preservePitch':True}
     return maybe_align(result,raw,text,root,cfg)
 

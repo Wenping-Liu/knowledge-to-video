@@ -30,9 +30,9 @@ def align_audio(raw,text,duration,root,model_path):
     for i,w in enumerate(words):
         endchar=words[i+1]['charStart'] if i+1<len(words) else len(text)
         gap=text[w['charEnd']:endchar]
-        if i+1==len(words) or re.search('[。！？；]',gap):
+        if i+1==len(words) or re.search('[，。！？；：、]',gap) or len(clean(text[char_begin:endchar]))>=20:
             a,b=words[first]['start'],w['end'];content=text[char_begin:endchar]
-            if (b-a<.4 or len(clean(content))<3) and cues:cues[-1]['text']+=content;cues[-1]['end']=max(cues[-1]['end'],b)
+            if (b-a<.15 or len(clean(content))<2) and cues and len(clean(cues[-1]['text']+content))<=20:cues[-1]['text']+=content;cues[-1]['end']=max(cues[-1]['end'],b)
             else:cues.append({'start':round(a,3),'end':round(b,3),'text':content})
             first=i+1;char_begin=endchar
     if not cues or ''.join(c['text'] for c in cues)!=text or any(c['end']<=c['start'] for c in cues):raise ValueError('字幕计时需人工修正')

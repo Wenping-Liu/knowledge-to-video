@@ -15,6 +15,18 @@ def fixture():
     return p
 
 class TeachingChecks(unittest.TestCase):
+    def test_reading_threshold_override_requires_teaching_reason(self):
+        p=fixture();p['teaching']['maxIdleSeconds']=8
+        self.assertTrue(any('idleThresholdReason' in x for x in inspect(p,stage='timing')['errors']))
+        p['teaching']['idleThresholdReason']='这段需要阅读并比较原文和模型回答，完整观看后确认可读'
+        self.assertEqual(inspect(p,stage='timing')['errors'],[])
+    def test_invalid_idle_threshold_is_rejected(self):
+        for value in [0,-1]:
+            p=fixture();p['teaching']['maxIdleSeconds']=value
+            self.assertTrue(any('maxIdleSeconds' in x for x in inspect(p,stage='timing')['errors']))
+        for value in [float('nan'),float('inf')]:
+            p=fixture();p['teaching']['maxIdleSeconds']=value
+            with self.assertRaises(ValueError):inspect(p,stage='timing')
     def test_existing_voice_signatures_are_preserved_without_direction(self):
         p=fixture();s=p['scenes'][0];self.assertEqual(effective_voice(p,s),p['voice']);self.assertTrue(audio_valid(s,p))
     def test_delivery_change_invalidates_old_voice(self):

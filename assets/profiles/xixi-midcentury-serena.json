@@ -1,0 +1,44 @@
+{
+  "name": "曦曦独立轨 Mid-century Cartoon 与 Serena",
+  "audience": "零基础、初中生也能理解",
+  "background": "#F4EAD5",
+  "palette": [
+    "#2B2420",
+    "#E4613F",
+    "#E8B43A",
+    "#3FA7A0",
+    "#8ACFC6"
+  ],
+  "style": "Mid-century Cartoon 连续对象动画 平面色层 断墨轮廓 利落主动作 平滑镜头",
+  "opening": "大家好，我是曦曦，今天我们要学习……",
+  "closing": "本节课我们学习了……，它就是……。本节课的学习就到这里了，同学们再见。",
+  "narrationSubtitles": false,
+  "characterEnabled": false,
+  "excludedScreenTerms": [],
+  "leadIn": 0.28,
+  "gapAfter": 0.65,
+  "voice": {
+    "backend": "mlx",
+    "modelFamily": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "Serena",
+    "language": "Chinese",
+    "instruction": "用标准普通话，像一位亲切、清晰的年轻女老师，面对初中生娓娓道来地讲解。每段起句从容，开头的短语稍缓，再顺着句意进入适中的正常语速。语气温和自然，语流连贯，按完整意思停顿，重点词轻轻强调。",
+    "temperature": 0.65,
+    "seed": 42,
+    "speed": 1.0
+  },
+  "maxIdleSeconds": 5,
+  "referenceStyle": "当前系列已确认的第一课 其他项目按用户参考覆盖",
+  "screenTextMode": "first-definition-keywords-and-data",
+  "subtitlePolicy": {
+    "punctuation": false,
+    "maxChars": 20,
+    "preferredChars": 16
+  },
+  "separateAvatar": true,
+  "defaultExportMode": "knowledge",
+  "videoUnit": "knowledge-point",
+  "definitionPolicy": "first-formal-explanation-once-per-concept",
+  "avatarPolicy": "导入授权人物素材后在旁区同步 不烘焙进知识画面",
+  "maxVideoSeconds": 300
+}

@@ -1,5 +1,8 @@
 """Shared exact timeline. SRT uses explicit cues or clearly labelled sentence-level spans."""
-import re
+import re,unicodedata
+
+def subtitle_text(text):
+    return ''.join(c for c in text if not unicodedata.category(c).startswith('P')).strip()
 
 def timeline(p):
     now=0
@@ -19,10 +22,10 @@ def cues(p):
             end=0
             for c in a['cues']:
                 if not end<=c['start']<c['end']<=duration+.001:raise ValueError('字幕时间码超出音频或发生重叠')
-                result.append((base+c['start'],base+c['end'],c['text']));end=c['end']
+                result.append((base+c['start'],base+c['end'],subtitle_text(c.get('displayText',c['text']))));end=c['end']
         else:
             # Honest fallback: one cue per scene, exact speech interval; no invented word alignment.
-            result.append((base,base+duration,s['narration']))
+            result.append((base,base+duration,subtitle_text(s['narration'])))
     return result
 
 def srt(p):

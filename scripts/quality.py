@@ -18,6 +18,8 @@ def repeated_points(points):
     return False
 
 def motion_intervals(layer,duration):
+    if layer.get('component') and layer.get('visible') is not False:
+        return [(max(0,float(a['start'])),min(duration,float(a['end']))) for a in layer.get('componentActions',[]) if a.get('change') and 0<=a.get('start',-1)<a.get('end',-1)<=duration+.001]
     if layer.get('visible') is False or layer.get('semanticRole') not in SEMANTIC or layer.get('loop') or layer.get('motionPurpose') not in PURPOSES:return []
     points=layer.get('keyframes',[])
     if repeated_points(points):return []
@@ -96,9 +98,10 @@ def inspect(p,root=None,stage='timing'):
     opening=plan.get('openingPrefix','大家好，我是曦曦，今天我们要学习')
     closing=plan.get('closingPhrase','本节课的学习就到这里了，同学们再见。')
     if scenes and not scenes[0].get('narration','').startswith(opening):errors.append('开头须先问好并明确学习主题：'+opening)
-    if scenes and (not scenes[-1].get('narration','').endswith(closing) or '本节课我们学习了' not in scenes[-1].get('narration','')):errors.append('结尾须回收本节机制并使用约定告别语')
+    if scenes and (not scenes[-1].get('narration','').endswith(closing) or not any(marker in scenes[-1].get('narration','') for marker in plan.get('recapMarkers',['本节课我们学习了']))):errors.append('结尾须回收本节机制并使用约定告别语')
     used=set();case_count=0;limit=float(plan.get('maxIdleSeconds',5))
-    if not math.isfinite(limit) or not 0<limit<=5:errors.append('当前课程maxIdleSeconds须大于0且不超过5秒');limit=5
+    if not math.isfinite(limit) or limit<=0:errors.append('maxIdleSeconds须为大于0的有限秒数');limit=5
+    elif limit>5 and not str(plan.get('idleThresholdReason','')).strip():errors.append('放宽默认5秒静止阈值须用idleThresholdReason说明必要阅读或教学原因')
     for i,s in enumerate(scenes):
         sid=s['id'];teaching=s.get('teaching',{});layers={l['id']:l for l in s.get('layers',[])};beats=s.get('beats',[])
         if teaching.get('role') not in ROLES:errors.append(sid+'缺少有效教学角色')
@@ -146,7 +149,7 @@ def inspect(p,root=None,stage='timing'):
     review=p.get('review') or {};fresh=False
     if root:
         from lib.timeline import slug
-        video=Path(root).parent/(slug(p['title'])+'.mp4')
+        video=Path(root).parent/(slug(p['title'])+('-合成版.mp4' if p.get('export',{}).get('mode')=='composite' else '.mp4'))
         try:fresh=review.get('projectFingerprint')==fingerprint({**p,'review':{}}) and review.get('renderFingerprint')==render_fingerprint({**p,'review':{}},root) and video.is_file() and review.get('videoSHA256')==sha(video.read_bytes())
         except (OSError,ValueError):fresh=False
     for k in manual:

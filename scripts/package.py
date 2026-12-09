@@ -35,7 +35,8 @@ def package(path,video=None,preview720=False):
         spoken.append(f'{i+1:03} | {s["id"]} | {s["title"]}\n{s["narration"]}\n')
     (dest/'分镜旁白.txt').write_text('\n'.join(spoken),encoding='utf-8');(dest/'字幕.srt').write_text(srt(p),encoding='utf-8-sig')
     (dest/'分镜画面参考/说明.txt').write_text('这里是按镜头顺序编号的静态画面参考，不是动画视频本身。PNG供查看，SVG保留分组矢量图形和文字；导入的位图仍为位图。实际动画与语音锚点见成片及可编辑工程。\n',encoding='utf-8')
-    main=out/(slug(p['title'])+'.mp4');record=out/'资料与来源/渲染记录.json';video_ready=False
+    composite=p.get('export',{}).get('mode')=='composite'
+    main=out/(slug(p['title'])+('-合成版.mp4' if composite else '.mp4'));record=out/('资料与来源/合成渲染记录.json' if composite else '资料与来源/渲染记录.json');video_ready=False
     if video:
         source=Path(video).resolve()
         if not record.exists():raise ValueError('需先用render.py生成与当前工程对应的渲染记录')
@@ -45,7 +46,7 @@ def package(path,video=None,preview720=False):
     if main.exists() and record.exists():
         r=read(record);video_ready=r.get('projectFingerprint')==content_fingerprint(p) and r.get('renderFingerprint')==render_fingerprint(p,root) and r.get('sha256')==sha(main.read_bytes())
     if video_ready:
-        shutil.copy2(main,dest/'无旁白字幕版.mp4')
+        shutil.copy2(main,dest/('当前导出-含字幕.mp4' if p.get('export',{}).get('captions') else '无旁白字幕版.mp4'))
         if preview720:subprocess.run([ff,'-v','error','-nostdin','-y','-i',str(main),'-vf','scale=-2:720','-c:v','libx264','-preset','fast','-crf','23','-c:a','aac','-b:a','192k',str(dest/'无旁白字幕版-流畅播放720p.mp4')],check=True)
     data=out/'资料与来源';data.mkdir(exist_ok=True)
     write(data/'教材依据与覆盖.json',{'coverage':p.get('coverage',[]),'status':'recorded' if p.get('coverage') else 'pending'})

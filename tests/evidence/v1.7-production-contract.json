@@ -1,0 +1,75 @@
+{
+  "version": "1.7.0",
+  "date": "2026-12-07",
+  "platform": "Darwin arm64",
+  "skillFormat": "pass",
+  "unitTests": {
+    "passed": 69,
+    "failed": 0
+  },
+  "browserVideoRegression": {
+    "passed": 44,
+    "failed": 0
+  },
+  "exportContract": {
+    "fixture": "synthetic technical tone; not narration or a teaching-quality review",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "firstScreen": true,
+        "uncovered": true,
+        "outsideAside": true,
+        "scrollY": 0
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "firstScreen": true,
+        "uncovered": true,
+        "outsideAside": true,
+        "scrollY": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "firstScreen": true,
+        "uncovered": true,
+        "outsideAside": true,
+        "scrollY": 0
+      }
+    ],
+    "pageErrors": [],
+    "unconfiguredCompositeExplainsMissingSetup": true,
+    "actualMP4Download": true,
+    "downloadName": "合成导出技术验证-合成版.mp4",
+    "downloadBytes": 41981,
+    "downloadSHA256": "f1414173c9640ab4d4145bd0c5605c8d03c5c02c524cb04d138e132c8a78ba35",
+    "originalProjectPreserved": true,
+    "separateShortSRTDownload": true,
+    "currentModeCompositeAlsoPackagesAndValidates": true,
+    "staleNarrationBlocksOldExport": true,
+    "offlineSaveExplainsLocalRenderingRequirement": true,
+    "downloadsRequireSessionToken": true,
+    "status": "pass"
+  },
+  "ruleReview": {
+    "method": "consistency walkthrough of the 12 scenarios in references/14-production-standard.md; not independent student testing",
+    "resolvedConflicts": [
+      "lesson versus knowledge-point delivery unit",
+      "hidden knowledge captions versus composite captions",
+      "independent avatar versus baked-in figure",
+      "static double-column versus semantic camera switching",
+      "first formal definition versus repeated definition cards",
+      "first-screen button versus bottom of scrolling inspector",
+      "fixed five-second ceiling versus justified reading threshold"
+    ],
+    "status": "documented and cross-referenced"
+  },
+  "limits": [
+    "The technical fixture uses a labelled synthetic tone, not Serena narration",
+    "Complex object animation, first-definition choreography and editorial camera remain authored per lesson",
+    "No new all-subject teaching-effect or Windows/Linux runtime claim",
+    "Accepted first-lesson video was not regenerated"
+  ]
+}

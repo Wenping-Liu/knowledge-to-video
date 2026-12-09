@@ -42,6 +42,20 @@ def make_server(project,port=0):
                 text=text.replace('<script id="project-data"',bootstrap+'<script id="project-data"');self.response_headers(200,'text/html; charset=utf-8');self.wfile.write(text.encode());return
             if not self.authorized():self.send({'error':'本地服务令牌或来源无效'},403);return
             if parts.path=='/api/health':self.send({'status':'ready','version':1});return
+            if parts.path.startswith('/api/downloads/'):
+                jid=parts.path.rsplit('/',1)[-1]
+                with jobs_lock:job=copy.deepcopy(jobs.get(jid,{}))
+                target=Path(job.get('result',{}).get('path','')).resolve()
+                if job.get('status')!='done' or not target.is_relative_to(root.parent) or not target.is_file() or target.suffix.lower() not in ['.mp4','.webm']:
+                    self.send({'error':'成片不可用'},404);return
+                from urllib.parse import quote
+                self.send_response(200);self.send_header('Content-Type','video/webm' if target.suffix.lower()=='.webm' else 'video/mp4');self.send_header('Content-Length',str(target.stat().st_size));self.send_header('Content-Disposition',"attachment; filename*=UTF-8''"+quote(target.name));self.send_header('Cache-Control','no-store')
+                if self.headers.get('Origin') and self.origin_allowed():self.send_header('Access-Control-Allow-Origin',self.headers['Origin'])
+                self.end_headers()
+                with target.open('rb') as stream:
+                    import shutil
+                    shutil.copyfileobj(stream,self.wfile)
+                return
             if parts.path.startswith('/api/jobs/'):
                 with jobs_lock:r=copy.deepcopy(jobs.get(parts.path.rsplit('/',1)[-1],{'status':'error','error':'找不到任务'}))
                 self.send(r);return
@@ -76,10 +90,20 @@ def make_server(project,port=0):
                             if data.get('kind')!='video' or not data.get('src','').startswith('data:video/'):raise ValueError('只接受本地视频数据')
                             media={'type':'clip',**ingest(root,data['src'],'video')};result=pack({'scenes':[{'layers':[media]}]},root)['scenes'][0]['layers'][0]
                         else:
-                            commit(data['project'],True)
+                            integrated=bool(data.get('integrated'));temp_project=None
+                            if integrated:
+                                snapshot=materialize(data['project'],root);snapshot['export']={**snapshot.get('export',{}),'mode':'composite','captions':True}
+                                errors=validate(snapshot,root,True)
+                                if errors:raise ValueError('; '.join(errors))
+                                temp_project=root/('.合成导出-'+jid+'.json');write(temp_project,snapshot)
+                            else:commit(data['project'],True)
                             def progress(message):
                                 with jobs_lock:jobs[jid]['message']=message
-                            target=render(project,progress=progress);package(project,target);result={'path':str(target)}
+                            try:target=render(temp_project or project,progress=progress)
+                            finally:
+                                if temp_project:temp_project.unlink(missing_ok=True)
+                            if not integrated and read(project).get('export',{}).get('mode')!='avatar':package(project,target)
+                            result={'path':str(target),'file':target.name,'download':'/api/downloads/'+jid}
                         with jobs_lock:jobs[jid]={'status':'done','result':result}
                     except Exception as e:
                         with jobs_lock:jobs[jid]={'status':'error','error':str(e)}

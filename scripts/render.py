@@ -13,9 +13,12 @@ def render(path,out=None,height=None,fps=None,progress=lambda m:print(m,flush=Tr
         from quality import inspect
         teaching=inspect(p,root,'timing')
         if teaching['errors']:raise ValueError('教学计时检查未通过：\n'+'\n'.join(teaching['errors']))
-    destination=Path(out).resolve() if out else root.parent/(slug(p['title'])+'.mp4');destination.parent.mkdir(parents=True,exist_ok=True)
+    alpha=p.get('export',{}).get('mode')=='avatar'
+    destination=Path(out).resolve() if out else root.parent/(slug(p['title'])+('-曦曦透明.webm' if alpha else '-合成版.mp4' if p.get('export',{}).get('mode')=='composite' else '.mp4'));
+    if alpha and destination.suffix.lower()!='.webm':raise ValueError('透明口型轨请使用.webm扩展名')
+    destination.parent.mkdir(parents=True,exist_ok=True)
     from playwright.sync_api import sync_playwright
-    q=pack(p,root);width=p['canvas']['width'];native_height=p['canvas']['height'];height=height or native_height;output_width=round(width*height/native_height/2)*2
+    q=pack(p,root);render_canvas=p.get('avatarCanvas',p['canvas']) if alpha else p['canvas'];width=render_canvas['width'];native_height=render_canvas['height'];height=height or native_height;output_width=round(width*height/native_height/2)*2
     fps=fps or p['canvas']['fps'];duration=sum(s['duration'] for s in p['scenes']);nframes=math.ceil(duration*fps);duration=nframes/fps
     refs=root.parent/'剪映素材/分镜画面参考';refs.mkdir(parents=True,exist_ok=True)
     ff=tool('ffmpeg',root);renderer=(root/'动画代码/renderer.js').read_text(encoding='utf-8')
@@ -26,10 +29,10 @@ def render(path,out=None,height=None,fps=None,progress=lambda m:print(m,flush=Tr
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self,*a):pass
         server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(td)));threading.Thread(target=server.serve_forever,daemon=True).start()
-        silent=td/'silent.mp4';log=td/'encoder.log'
+        silent=td/('silent.webm' if alpha else 'silent.mp4');log=td/'encoder.log'
         try:
             with log.open('wb') as err:
-                encoder=subprocess.Popen([ff,'-v','error','-nostdin','-y','-f','image2pipe','-vcodec','png','-framerate',str(fps),'-i','-','-an','-vf',f'scale={output_width}:{height}','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(silent)],stdin=subprocess.PIPE,stderr=err)
+                encoder=subprocess.Popen([ff,'-v','error','-nostdin','-y','-f','image2pipe','-vcodec','png','-framerate',str(fps),'-i','-','-an','-vf',f'scale={output_width}:{height}',*(['-c:v','libvpx-vp9','-pix_fmt','yuva420p','-b:v','0','-crf','24','-auto-alt-ref','0'] if alpha else ['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart']),str(silent)],stdin=subprocess.PIPE,stderr=err)
                 with sync_playwright() as pw:
                     browser=pw.chromium.launch(executable_path=browser_path(root),args=['--disable-dev-shm-usage']);page=browser.new_page(viewport={'width':width,'height':native_height});page_errors=[];page.on('pageerror',lambda e:page_errors.append(str(e)))
                     page.goto(f'http://127.0.0.1:{server.server_port}/render.html');page.wait_for_function('window.ready===true',timeout=120000)
@@ -64,14 +67,14 @@ def render(path,out=None,height=None,fps=None,progress=lambda m:print(m,flush=Tr
         stats=json.loads(result[result.rfind('{'):result.rfind('}')+1])
         if stats['input_i']=='-inf':raise ValueError('完整旁白只有静音')
         loud='loudnorm=I=-16:TP=-2:LRA=11:linear=true:measured_I='+stats['input_i']+':measured_TP='+stats['input_tp']+':measured_LRA='+stats['input_lra']+':measured_thresh='+stats['input_thresh']+':offset='+stats['target_offset']
-        rendered=td/'final.mp4';subprocess.run([ff,'-v','error','-nostdin','-y','-i',str(silent),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-ar','48000','-af',loud,'-t',str(duration),'-movflags','+faststart',str(rendered)],check=True)
+        rendered=td/('final.webm' if alpha else 'final.mp4');subprocess.run([ff,'-v','error','-nostdin','-y','-i',str(silent),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a',('libopus' if alpha else 'aac'),'-b:a','192k','-ar','48000','-af',loud,'-t',str(duration),* ([] if alpha else ['-movflags','+faststart']),str(rendered)],check=True)
         # Validate the encoded result, not just the source WAV.
         from validate import check_video
-        report=check_video(rendered,root,duration)
+        report=check_video(rendered,root,duration,alpha=alpha)
         if report['errors']:raise RuntimeError('; '.join(report['errors']))
         os.replace(rendered,destination)
     record={'renderFingerprint':render_fingerprint(p,root),'rendererSHA256':sha((root/'动画代码/renderer.js').read_bytes()),'projectFingerprint':content_fingerprint(p),'file':str(destination.relative_to(root.parent)) if destination.is_relative_to(root.parent) else str(destination),'sha256':sha(destination.read_bytes()),'duration':duration,'width':output_width,'height':height,'fps':fps,'technical':report,'visualAndListeningReview':'pending'}
-    write(root.parent/'资料与来源/渲染记录.json',record);progress('有声MP4已生成：'+str(destination));return destination
+    write(root.parent/('资料与来源/透明轨渲染记录.json' if alpha else '资料与来源/合成渲染记录.json' if p.get('export',{}).get('mode')=='composite' else '资料与来源/渲染记录.json'),record);progress('当前模式视频已生成：'+str(destination));return destination
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--project',required=True);ap.add_argument('--out');ap.add_argument('--height',type=int);ap.add_argument('--fps',type=float);a=ap.parse_args()
     from lib.environment import bootstrap_cli

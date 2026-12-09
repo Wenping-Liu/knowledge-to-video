@@ -9,7 +9,7 @@
 | BreezeBlue 自选音色 | 同步REST适配器与音频导入；[图文教程](../docs/breeze/README.md) | 账号Key和有权访问的Voice ID；详见[Breeze接入](11-breeze-api.md) |
 | 其他声音或教师本人录音 | 导入音频 | 需确认声音授权与文稿一致，重新校准并核听；不会自动克隆真人 |
 
-Qwen profile为`assets/profiles/xixi-comic-serena.json`；Azure为`azure-xiaoxiao.json`；Breeze API为`breeze-api.json`，手动导入为`breeze-import.json`。创建工程时：
+当前系列Qwen profile为`assets/profiles/xixi-midcentury-serena.json`，旧白底配置保留为`xixi-comic-serena.json`；Azure为`azure-xiaoxiao.json`；Breeze API为`breeze-api.json`，手动导入为`breeze-import.json`。创建工程时：
 
 ```sh
 python3 scripts/project.py init --out 我的知识点 --title 我的知识点 --profile assets/profiles/azure-xiaoxiao.json
@@ -27,13 +27,13 @@ Codex是当前实际验证的编程智能体宿主，具体模型由用户在宿
 
 ## 曦曦虚拟讲解角色
 
-默认保留纯知识动画。用户明确要出镜时，可把已授权的透明PNG作为独立图层：
+本课程主输出为纯知识动画，曦曦讲解角色在旁边独立同步，品牌有底合成待用户主动选择后启用。基础PNG图层可用以下命令添加；需要口型时还须接入当前音频驱动的嘴型层：
 
 ```sh
 python3 scripts/avatar.py --project 工程数据.json --image 透明曦曦.png --scene s01 --x 980 --y 350 --width 250 --height 340
 ```
 
-位置、大小、显隐及关键帧可在HTML中修改；角色是装饰图层，不计入教学动作检查。当前功能是图像合成，不等同自动口型同步或真人数字人生成。带Alpha视频可随剪映素材作为独立轨道交接；当前普通短片缓存为JPEG，不承诺保留Alpha。角色源图及相关品牌的许可独立记录，公共仓库不默认开放用户私有角色素材。
+位置、大小、显隐及关键帧可在HTML中修改；普通PNG图层不计入教学动作检查。v1.4模板支持带mouthKeys的嘴型精灵叠加及透明画布导出；它需要实际当前音频控制数据，单独添加PNG不会自动产生口型。带Alpha视频可随剪映素材作为独立轨道交接；当前普通短片缓存为JPEG，不承诺保留Alpha。角色源图及相关品牌的许可独立记录，公共仓库不默认开放用户私有角色素材。
 
 ## 官方资料
 

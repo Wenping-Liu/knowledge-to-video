@@ -44,6 +44,10 @@ def retime_scene(scene):
         beat['start'],beat['end']=map(lambda x:round(x,4),speech_range(resolved,beat))
     beats={b['id']:b for b in resolved['beats']};duration=resolved['duration']
     for layer in resolved.get('layers',[]):
+        if layer.get('eventBeats'):
+            layer['events']={name:[beats[v[0]]['start'],beats[v[1]]['end']] for name,v in layer['eventBeats'].items()}
+            for action in layer.get('componentActions',[]):
+                if action.get('event') in layer['events']:action['start'],action['end']=layer['events'][action['event']]
         for key in ['start','end']:
             if layer.get(key+'Anchor'):layer[key]=anchor_time(layer[key+'Anchor'],beats,duration)
         for point in layer.get('keyframes',[]):
