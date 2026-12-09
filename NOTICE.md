@@ -1,7 +1,9 @@
 # License scope and third party materials
 
-The repository's original code and Skill documentation are released under the MIT License in LICENSE.
+The repository's original code and Skill documentation are released under the MIT License in LICENSE. Third-party software, models, weights, textbooks, provider services, logos and user-supplied character assets keep their own licenses. The MIT grant does not relicense them.
 
-Third party software, models, model weights, textbook pages, provider services, logos and user-supplied character assets keep their own licenses and terms. The MIT grant does not relicense those materials. Qwen3-TTS model rights must be checked against the exact upstream model card. Azure Speech and BreezeBlue are optional external services with their own account, pricing and use conditions.
+The default Skill and project configuration are institution-neutral. They do not bundle MetaX (沐曦) background source images, logos or XiXi character source assets. Users supply their own authorized avatar, mouth sprites and optional PPT background. Solid-color backgrounds are supported as a neutral choice.
 
-The public demo contains selected excerpts of locally produced educational animations. Case illustrations, narration provenance and source-video hashes are recorded in docs/demo/cases.json. These are production examples, not evidence of measured learning outcomes. Original textbooks, private source character/brand assets, keys and model weights are not bundled. The project introduction includes the XiXi character, sourced from MetaX (沐曦公司) materials supplied by the project author, at the author’s request. The rendered character and brand elements retain their respective rights and are not licensed under the repository’s MIT License.
+MetaX educational courses were used as a local production test case: XiXi/CC character, Qwen3-TTS Serena voice and user-authorized branded assembly. Public current video is the clean knowledge-animation track, not the branded composite. Historical reference images may show prior course materials or characters; they remain references rather than default assets and retain their respective rights. Test evidence does not claim measured classroom outcomes.
+
+Upstream references and their distinct roles are documented in references/15-defaults-and-examples.md. Qwen3-TTS and MLX Audio models and code require their own license review. Azure Speech and BreezeBlue are optional external services subject to account terms. Original textbooks, private source assets, keys and model weights are not bundled.

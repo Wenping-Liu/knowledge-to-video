@@ -22,19 +22,19 @@
     },
     {
       "path": "NOTICE.md",
-      "sha256": "9d6db8d7f061dc3b4d6f3574b2dba6e42b88af55111fdbcfa148728fb9b73fb3"
+      "sha256": "168bc580a70181a464358df07ba859333b26ef32a2381c49f2e3b5a86040fa40"
     },
     {
       "path": "README.md",
-      "sha256": "492682a4dc3b4cdcb16fc693d90bbc94d2ac44cc0bd7f47cd4fafc621fcc3679"
+      "sha256": "6518f8639551b5fb50d68f456e8b949a13f9a8ec589c8cb1b200e4f43825f7c7"
     },
     {
       "path": "SKILL.md",
-      "sha256": "a705e44fa1d17cc942a1e050f6d4e977bdc47daf7f9864137ca8b1717df88eaa"
+      "sha256": "1ecff9ec28de8d4e33b8caa2cb31e581326112a06b5f01f9012315caa709e412"
     },
     {
       "path": "agents/openai.yaml",
-      "sha256": "2f65803787eeb51929e7f527012421e4669fbae689aa178aeba35bd6a9c698f5"
+      "sha256": "1df282ef36b1312b3353082e25222be54b84d7542a9fdc31e295e986c96b4d7d"
     },
     {
       "path": "assets/delivery-templates/launchers/linux.sh.template",
@@ -50,7 +50,7 @@
     },
     {
       "path": "assets/delivery-templates/使用说明.template.txt",
-      "sha256": "c5a10fc26b0c0ec6b8598a7393049e4addbd77209c53eebe9fc2dd702543cacf"
+      "sha256": "45a9f7d4e383d698cfeb7df49b805b913fc799c7b7352bae08a5657d65149cfd"
     },
     {
       "path": "assets/editor-template/editor.css",
@@ -58,43 +58,147 @@
     },
     {
       "path": "assets/editor-template/editor.js",
-      "sha256": "a406b06d0ab7def4be660a9908866ead24ce45708cca5f86ae434a2bda1588c3"
+      "sha256": "8fa60ab6fd9329ff013d45a8f0a9eb9390c9aa69ec1a722a72189c4be63aef77"
     },
     {
       "path": "assets/editor-template/index.html",
-      "sha256": "2e53613a2ee4d9d79213a836a4c8065ae737d73b1b09fb88bcf36fb082242408"
+      "sha256": "ae4b670b6baa94135c91ba3b3049c914266af06d64da647dfb666de6ef41dd02"
     },
     {
       "path": "assets/editor-template/renderer.js",
-      "sha256": "98f86626e55e987ebf697f7acb210832c2706196d61c41736968a30601f8c2c0"
+      "sha256": "de066478af426d74ac13067571ca96ebc0ac86515f2187f420806569db158b21"
     },
     {
       "path": "assets/profiles/azure-xiaoxiao.json",
-      "sha256": "265b97a6660b0491811e1b3e3766bc9ffe352ea8ba08d81566ac71c064ee699e"
+      "sha256": "d74053fc8b25d59f4139d15971900edacb61a5821ecb09397da8019ac9fa10a2"
     },
     {
       "path": "assets/profiles/breeze-api.json",
-      "sha256": "67451c69bdfbb9f34f9df0333c30c10dcf63e493aae70cdc1284f68155bf2c39"
+      "sha256": "8f4ab5197a8cb2ea1f8037ae890b36f9f5cda8d14ad32945d757376640054d68"
     },
     {
       "path": "assets/profiles/breeze-import.json",
-      "sha256": "7bf6b2507cf0417033942018944db2588d9d8209a6407b31db8db2cf746c3383"
+      "sha256": "2cb53fc363d2ac48b15d9798d0e1b89d60716c39e3eb7e58e1985b74ac298993"
+    },
+    {
+      "path": "assets/profiles/generic-midcentury-serena.json",
+      "sha256": "a555d04406c5b766fbe2113a55bf5a5b42ceb2cae3a5fab12dd64edb01e8f0c7"
     },
     {
       "path": "assets/profiles/xixi-comic-serena.json",
-      "sha256": "b97ee3539c15801f55b9656519337ecc11c54808cadedc2228e71536f0cbd3bb"
+      "sha256": "6f4e062df65dfb30db7f976bc82e94588eef3a28a7649ed34f57cb047c48d2f4"
     },
     {
       "path": "assets/profiles/xixi-midcentury-serena.json",
-      "sha256": "828638f6bd7ccf2e53d2ec2d4367b824ae205bd3d385ecb89df8731ef6b83b83"
+      "sha256": "561f919b6afa963e00334beac083909eed33adf67ca5d98b9ad668e35d76eb1b"
     },
     {
       "path": "assets/provider-options.json",
-      "sha256": "aa7922db77d29aed467aeef5a5a7758f6eb70a4b187d2309d1cd2fda7b1e3304"
+      "sha256": "e7655c0095d2a0a2f586d44153a5bf9a7466c11b4661d2f187b1d58c8ee175cd"
     },
     {
       "path": "assets/schemas/project.schema.json",
       "sha256": "2f8cc8e893a2f0e47a315ce26eca05a7c58ada051c9348840f676ef5b7a3b794"
+    },
+    {
+      "path": "assets/style-reference/notice-training/001-一份秋游通知里的问题.png",
+      "sha256": "ea258508cfdf0a5d9a7d662f8d7ccafe974118cc5860fd9c877240458276485f"
+    },
+    {
+      "path": "assets/style-reference/notice-training/001-一份秋游通知里的问题.svg",
+      "sha256": "a366208beaf550d1afeb607f2371842df31c3091423fac74c85ef6da46dc67a5"
+    },
+    {
+      "path": "assets/style-reference/notice-training/002-先给文字助手下定义.png",
+      "sha256": "04002b4cce33e3b0a5b31b124934d4e514d54164312d696ccd88ebf41e8bd3ae"
+    },
+    {
+      "path": "assets/style-reference/notice-training/002-先给文字助手下定义.svg",
+      "sha256": "75b40312813da7aa3dc53fd617a0e110f8c47cf8e59fb3b9b1f87b26b0b826e7"
+    },
+    {
+      "path": "assets/style-reference/notice-training/003-训练怎样改变模型.png",
+      "sha256": "869ddaad1948e9bf0403b883c5e43f83078350f4291bfc2f355b0d77208aa7cc"
+    },
+    {
+      "path": "assets/style-reference/notice-training/003-训练怎样改变模型.svg",
+      "sha256": "9978b474e52a7b64e804f183279c993f046f72749053a64a96f312ddf7ef1a4b"
+    },
+    {
+      "path": "assets/style-reference/notice-training/004-参数是什么，类比到哪里.png",
+      "sha256": "98a0ccfd75860c22c480ca6b6e39d62dcdc02e5e7748a8bb61bb699f73c33892"
+    },
+    {
+      "path": "assets/style-reference/notice-training/004-参数是什么，类比到哪里.svg",
+      "sha256": "cf47936fc64d2748782d8a7faf4e3911e9e9eece3047f546e99182534c805f23"
+    },
+    {
+      "path": "assets/style-reference/notice-training/005-推理怎样写出摘要.png",
+      "sha256": "f3f2c82cd55e7d13013e3150e2fdb79d7a0e246f5100a6e5fe9134274d7edd14"
+    },
+    {
+      "path": "assets/style-reference/notice-training/005-推理怎样写出摘要.svg",
+      "sha256": "3cf0c4ae66c7cb3ffbf9b87edc7cad004434f5474d8048f8db7f2923ea9fed21"
+    },
+    {
+      "path": "assets/style-reference/notice-training/006-通知变成照片又怎样.png",
+      "sha256": "7fcf2360f3c8e2b21622d89849e098afa543ca5c99dc984bc836348d245ab83a"
+    },
+    {
+      "path": "assets/style-reference/notice-training/006-通知变成照片又怎样.svg",
+      "sha256": "76feec292430bf1cf2a6e36239db0b7a7f18cd2b431c115f422000491b6c7d3c"
+    },
+    {
+      "path": "assets/style-reference/notice-training/007-回到最初的通知.png",
+      "sha256": "32b6f78030fdffba9f2030385395fc26b9a0f2fb0f1abfe5e15f2374d27ae91c"
+    },
+    {
+      "path": "assets/style-reference/notice-training/007-回到最初的通知.svg",
+      "sha256": "f702f5b70e7a41adcd0345818f88c4f163d64db380e4c17ac31dcd909c4e3fef"
+    },
+    {
+      "path": "assets/style-reference/notice-training/1ce1db6eaf1d0c26a21c.svg",
+      "sha256": "1ce1db6eaf1d0c26a21c4516da8197693082236deda40ef7887aac35ce7ee237"
+    },
+    {
+      "path": "assets/style-reference/notice-training/3305e309eee64c94aff2.svg",
+      "sha256": "3305e309eee64c94aff2dad6e0374bf4ab1f08bf9501f5cf7aeb07f988b33ebd"
+    },
+    {
+      "path": "assets/style-reference/notice-training/3a46d73fbd1b54bbff0c.svg",
+      "sha256": "3a46d73fbd1b54bbff0c86c295cb933a1dbb9df4972d36b21e85722fa616126b"
+    },
+    {
+      "path": "assets/style-reference/notice-training/7840e8c2fb0ca7a0f073.svg",
+      "sha256": "7840e8c2fb0ca7a0f0733c35ce6f89cf184c97f638ecc055c4215335c79dafc5"
+    },
+    {
+      "path": "assets/style-reference/notice-training/7d99a33952eed7a1ae19.svg",
+      "sha256": "7d99a33952eed7a1ae1916c86c3abcc9c718369d7213d60c2dde8603882d5904"
+    },
+    {
+      "path": "assets/style-reference/notice-training/9b81822fc8cc8a0d7ca2.svg",
+      "sha256": "9b81822fc8cc8a0d7ca2ae035511c39f8f198523fde2590d1860f5c4a6c61997"
+    },
+    {
+      "path": "assets/style-reference/notice-training/README.md",
+      "sha256": "6990cba7c3fac201b1c060aa4872d03650f86cf65b0c5c51cb50caedff9234d4"
+    },
+    {
+      "path": "assets/style-reference/notice-training/aa40f02545a8638209c5.svg",
+      "sha256": "aa40f02545a8638209c5b4d07fe0a42c96b7eb75f08777016b3f0b6284b03249"
+    },
+    {
+      "path": "assets/style-reference/notice-training/e08a458952416dc98803.svg",
+      "sha256": "e08a458952416dc98803736eafab113f0be3053a480e221581918f9801dd1ce0"
+    },
+    {
+      "path": "assets/style-reference/notice-training/f008a1c2ccf9f3e73578.svg",
+      "sha256": "f008a1c2ccf9f3e7357891a60206504d9e53505a59247c29c5e65ee04e56a3a7"
+    },
+    {
+      "path": "assets/style-reference/notice-training/来源.json",
+      "sha256": "4cc6ef60d690a37b5ba81f2e5230e59c988eafd3f954fd3acdedc84d4f6ec1f9"
     },
     {
       "path": "docs/breeze/README.md",
@@ -130,11 +234,11 @@
     },
     {
       "path": "docs/demo/README.md",
-      "sha256": "8c85d6dd327435125b7a57a48d29303a17552e9fe3ab439f91f41fced49487eb"
+      "sha256": "f46b0517f9f889355f43b6766256e6c1b1b788a3ba363780a3d049be24b3da5f"
     },
     {
       "path": "docs/demo/cases.json",
-      "sha256": "9b04b84f09d4407b82a08d25709768f97dd6d5bbc9c988b950ec06b9c8a6f8e1"
+      "sha256": "af4ecf7613f900fac5f8ea35b36dfc36e0ac232f0434aa4caef4b79cb6e174f7"
     },
     {
       "path": "docs/demo/demo.css",
@@ -142,19 +246,23 @@
     },
     {
       "path": "docs/demo/demo.js",
-      "sha256": "29397086bf69c77ca0f9d619862e6bacb2025708aca40efd8e57bf775fbbf354"
+      "sha256": "c4b332abe811de4b767c50a3eab24c963873d8e81003c5e4baff8bed82ae9115"
     },
     {
       "path": "docs/demo/index.html",
-      "sha256": "a88f4f7e78e5833f9620a4bcf0b50d7cc0c46bdaf08f1a6b443a69ddb98acc1f"
+      "sha256": "956c920784d23f5062e452ea78c431f7d9f75b02c0533b8b33b9d7477cefb822"
+    },
+    {
+      "path": "docs/demo/media/current-knowledge.jpg",
+      "sha256": "28dd9072cabbc0e68df0c497a03febb688aa7e6efa9b04641c8c040dcae4e38b"
+    },
+    {
+      "path": "docs/demo/media/current-knowledge.mp4",
+      "sha256": "b19dee5d44ded6f32f3bd528d9c77cb05285aaa761accd00a89dd34ae60715b0"
     },
     {
       "path": "docs/demo/media/evaluation.jpg",
       "sha256": "858bfc94e215732b0401a857b59bc5b36a988a6eaca6ab89b391130cbe9aae67"
-    },
-    {
-      "path": "docs/demo/media/evaluation.mp4",
-      "sha256": "31a04b088e509b32a6e6ad90e5f683589d7d54bee5e78de0f6270c9f5b44d74d"
     },
     {
       "path": "docs/demo/media/evaluation.png",
@@ -163,10 +271,6 @@
     {
       "path": "docs/demo/media/lora.jpg",
       "sha256": "12416a9399d8cbb2fa5a38a31ed0403063b1caf2257e5c8c7f8317e0e61118b9"
-    },
-    {
-      "path": "docs/demo/media/lora.mp4",
-      "sha256": "c4b2c4693ee7ee9ab05bbbe3c4ed85c62bff61258df5ca668198e16999bb884d"
     },
     {
       "path": "docs/demo/media/lora.png",
@@ -181,16 +285,8 @@
       "sha256": "44efdd8bb1d278e2bb470705156c5eb4a949973e978ce89b6bbba2be4c8dca0d"
     },
     {
-      "path": "docs/demo/media/project-demo.mp4",
-      "sha256": "96991bdbbf63bafdcc9903cad98304e44e015dd8bc30c3c8cdc034ac8a4ff7fb"
-    },
-    {
       "path": "docs/demo/media/rag.jpg",
       "sha256": "da1d975d8becd7721b572308a8879af96e9d2968ec58778d6b14767450a80bde"
-    },
-    {
-      "path": "docs/demo/media/rag.mp4",
-      "sha256": "e29e37e193e77310a7dffed5d7e954da037bbb80361cbfec0f04e889aa9efe8e"
     },
     {
       "path": "docs/demo/media/rag.png",
@@ -201,16 +297,8 @@
       "sha256": "1cd2ec1146ff396c19ed9278967c57e9acaf7058c3cfe395a008e15e0131e280"
     },
     {
-      "path": "docs/demo/media/training.mp4",
-      "sha256": "9da6372180182300228c592e68d09f38f09c55ceedbeb30468fa27d1e80b61b1"
-    },
-    {
       "path": "docs/demo/media/training.png",
       "sha256": "bf356fec6b8cc4f26342c020d2782dc1a93323ea056e2d74ea917fb81ebd1653"
-    },
-    {
-      "path": "docs/demo/project-demo-notes.md",
-      "sha256": "e51587e13a4d6587b45ca5140101f9eebea466a9b19dc2dc1cd52467349c377e"
     },
     {
       "path": "docs/readme/01-token.png",
@@ -262,403 +350,11 @@
     },
     {
       "path": "docs/readme/xixi-avatar-source.md",
-      "sha256": "87c338836dc5a241f354d541eb6b2c5919f17e3033455f77e07c339a3c62b9f1"
+      "sha256": "e3a48708f47e749159120b6bb61ba786bfd73df4c1df030d539cae42ef217eeb"
     },
     {
       "path": "docs/technical.md",
-      "sha256": "de9e7594d451aeced460e8285404284a7729d96c40d23a681e63b8450ec83ba1"
-    },
-    {
-      "path": "examples/notice-training/使用说明.txt",
-      "sha256": "0fcbb2e585448e4c9513e6097ede96ac97ad68a9e3d73b0ceb6ea1765d7da71e"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜旁白.txt",
-      "sha256": "cc7072a9c37907246414ac0f42a59ccded3532d8c1336475d9bb34c1c5759b22"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/001-一份秋游通知里的问题.png",
-      "sha256": "ea258508cfdf0a5d9a7d662f8d7ccafe974118cc5860fd9c877240458276485f"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/001-一份秋游通知里的问题.svg",
-      "sha256": "a366208beaf550d1afeb607f2371842df31c3091423fac74c85ef6da46dc67a5"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/002-先给文字助手下定义.png",
-      "sha256": "04002b4cce33e3b0a5b31b124934d4e514d54164312d696ccd88ebf41e8bd3ae"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/002-先给文字助手下定义.svg",
-      "sha256": "75b40312813da7aa3dc53fd617a0e110f8c47cf8e59fb3b9b1f87b26b0b826e7"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/003-训练怎样改变模型.png",
-      "sha256": "869ddaad1948e9bf0403b883c5e43f83078350f4291bfc2f355b0d77208aa7cc"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/003-训练怎样改变模型.svg",
-      "sha256": "9978b474e52a7b64e804f183279c993f046f72749053a64a96f312ddf7ef1a4b"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/004-参数是什么，类比到哪里.png",
-      "sha256": "98a0ccfd75860c22c480ca6b6e39d62dcdc02e5e7748a8bb61bb699f73c33892"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/004-参数是什么，类比到哪里.svg",
-      "sha256": "cf47936fc64d2748782d8a7faf4e3911e9e9eece3047f546e99182534c805f23"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/005-推理怎样写出摘要.png",
-      "sha256": "f3f2c82cd55e7d13013e3150e2fdb79d7a0e246f5100a6e5fe9134274d7edd14"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/005-推理怎样写出摘要.svg",
-      "sha256": "3cf0c4ae66c7cb3ffbf9b87edc7cad004434f5474d8048f8db7f2923ea9fed21"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/006-通知变成照片又怎样.png",
-      "sha256": "7fcf2360f3c8e2b21622d89849e098afa543ca5c99dc984bc836348d245ab83a"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/006-通知变成照片又怎样.svg",
-      "sha256": "76feec292430bf1cf2a6e36239db0b7a7f18cd2b431c115f422000491b6c7d3c"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/007-回到最初的通知.png",
-      "sha256": "32b6f78030fdffba9f2030385395fc26b9a0f2fb0f1abfe5e15f2374d27ae91c"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/007-回到最初的通知.svg",
-      "sha256": "f702f5b70e7a41adcd0345818f88c4f163d64db380e4c17ac31dcd909c4e3fef"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜画面参考/说明.txt",
-      "sha256": "f2eb4d0f65e20189f5ef76da335c152c90ca6b57ea709cbbdeb6b740d0325fc5"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜配音/001-一份秋游通知里的问题.wav",
-      "sha256": "e9e8db8428a234f23b43748e5ec6844409dbd87a0bca504fc0bcaf34cf818955"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜配音/002-先给文字助手下定义.wav",
-      "sha256": "8738f87df4ec2d786c971501d4d65cdc76f44abe89e410b07be42769181b3599"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜配音/003-训练怎样改变模型.wav",
-      "sha256": "9b4ddbaee7984260cf8aaf66147739a39e1da756ed7bf45d24fbace92d65815a"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜配音/004-参数是什么，类比到哪里.wav",
-      "sha256": "ace0188091b79b5280530b119621ad23be28d569faee32b9119932d2635f94fc"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜配音/005-推理怎样写出摘要.wav",
-      "sha256": "cbf273ad73050ab823a4590e4e88c8faa014e78c1e5a861366069dc47e1e7edc"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜配音/006-通知变成照片又怎样.wav",
-      "sha256": "f3f2bab286d9e8bfec9dca0767c2f2504b0a346570bcba38fd4689164491c1d7"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/分镜配音/007-回到最初的通知.wav",
-      "sha256": "1cc57dc9ce4ba2bc3ad0b1afe9d07b79124f852386610c12464b3c7e4884cd34"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/字幕.srt",
-      "sha256": "ea11577963aafd71d293bee3ab50067e98096cca5831e30023a88bf05e32a85e"
-    },
-    {
-      "path": "examples/notice-training/剪映素材/无旁白字幕版.mp4",
-      "sha256": "ff1684abce6a9f5074d5e1e73c324daf7a3c868cadd45857007f8d608c4fcaa6"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/delivery-templates/launchers/linux.sh.template",
-      "sha256": "70e000db15843d288872bacf7d39c60d369dccfe98232818033f62fef4ee384e"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/delivery-templates/launchers/macos.command.template",
-      "sha256": "70e000db15843d288872bacf7d39c60d369dccfe98232818033f62fef4ee384e"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/delivery-templates/launchers/windows.cmd.template",
-      "sha256": "15276727773d72c8c410f05509bd47c4c3b17ff3146a2d2a36bebf0fcbca37ee"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/delivery-templates/使用说明.template.txt",
-      "sha256": "f06aa77b40346de61ab93cb0f1f4177d81f20214bdb096f5c09ba33de88c0e0c"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/editor-template/editor.css",
-      "sha256": "c4d7067b8123b5ec5ca475d69f64b8cf3b6aea8c4fe8ebeec7ef868b741260e6"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/editor-template/editor.js",
-      "sha256": "ee22e33e912e1a2122cd50578330b41bc7313182b3de385eaaa712469b1c1af5"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/editor-template/index.html",
-      "sha256": "28a6e220847ef3bc508d40361a5a7abceb9201ecdd612254b5221371a14d4d40"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/editor-template/renderer.js",
-      "sha256": "7da6baa418325a6a4b79ecab0e449ab389cb861b956ed03ac96dc53e2dddf0e8"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/profiles/azure-xiaoxiao.json",
-      "sha256": "265b97a6660b0491811e1b3e3766bc9ffe352ea8ba08d81566ac71c064ee699e"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/profiles/breeze-import.json",
-      "sha256": "7bf6b2507cf0417033942018944db2588d9d8209a6407b31db8db2cf746c3383"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/profiles/xixi-comic-serena.json",
-      "sha256": "748b257da306804be7dc3f82989a9a56d075a689935eeef2e3050e42fca715c0"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/provider-options.json",
-      "sha256": "59ec9140facd3a1e79e4166188d2ff0b781e126aaa7ec71f9ddf6fc10eeed8a3"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/assets/schemas/project.schema.json",
-      "sha256": "2f8cc8e893a2f0e47a315ce26eca05a7c58ada051c9348840f676ef5b7a3b794"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/requirements.txt",
-      "sha256": "09c95b234e3198f97cee90eb6eef54e52f218eb2fb6a0818024f81068b1bff27"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/requirements/render.txt",
-      "sha256": "3f96b53f1469f946cfee9fb0ffb5d8f6b827b30f90cc1ef0464fc9514f8fbfb3"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/requirements/voice-mlx.txt",
-      "sha256": "29a83c602884636a98ffc01c3d5eafdf25548eab4e44158faf515afe44ac9792"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/requirements/voice-qwen.txt",
-      "sha256": "4f2ee27243756d511e9c2ecc5f43334d306d30a3778d5e55e78e44595697c6d2"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/align.py",
-      "sha256": "2f3ac345cfaa85543750c052ef5d472a1546781703ea5724bda123efc29a7332"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/avatar.py",
-      "sha256": "7fb61425333f7d978a6fbd7b6c6a7ca84588c2219d84f857e5eb88a8b9267fa5"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/doctor.py",
-      "sha256": "18810dd941d4653b13d4dc0d7454f9b6f4f36a44b96686e1e8c6b8a50ca349f9"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/__init__.py",
-      "sha256": "d27aa4f06798b41006364580847a416e9d07eace684fbef3ee9f60fc5eee6c80"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/cloud_voice.py",
-      "sha256": "729d28c355e42100d9ac3985b4f907b6deba2ef2501362094118917de2955ac3"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/environment.py",
-      "sha256": "63cc14c77b0155756b5f987246153fd95b31e5a541c0219c216671d5c47b88f4"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/media_paths.py",
-      "sha256": "6cf1f5634209dd2a5f02f6aa76fe1cff1ce1d719b6db012ef108429a8b06a93f"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/model_assets.py",
-      "sha256": "9e76a2a51cb7a92b88ef843a751fd15f1f413b449054fa35775f9652f4f4addd"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/project_data.py",
-      "sha256": "ccc0880f547bad4859f0e3b6b2bb65307fef0580b6973c7c5bbbf9fc3336b590"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/teaching_timing.py",
-      "sha256": "87458b4e07d1cd19c1c20adb981b828aee551823d98c40122f4cf12cd012f1b4"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/lib/timeline.py",
-      "sha256": "e195695c6a81e02c62d1877d3e50371b798a03d1408b1c4152b14822d9f2312c"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/package.py",
-      "sha256": "ff869a71397d62a07e301e6eb7eace07482c943e54ebb34262bd342fe2052760"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/project.py",
-      "sha256": "008ddd07d8a1aee14cc9084b188bc55e32968e7cef30d67e33e297e380be6020"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/quality.py",
-      "sha256": "7b93b2cd14c47187871a18f639b1ec1242cbb655047fda43f0e43cc3a976bbea"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/render.py",
-      "sha256": "6e335a8b3c5685aea5ebcccd058e77487236174e9a6565eabe132b9c28747670"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/serve.py",
-      "sha256": "83f6740940be4a3ea95a05e4aff02b0115373da8415765c15e23cc44751a5c66"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/setup.py",
-      "sha256": "d6e01ec3c3ebd0862cf7bf0ff2de8e72b38c7bd59863c2d025be881f30a1c09d"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/smoke_test.py",
-      "sha256": "a06e3c12f4779776b798fb8b15c83f9fa5afb064dc5bd368f428445c7520b65a"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/validate.py",
-      "sha256": "4109e446d26bca1d4068a8e5ac025ed4c5270f09b01594536ee6992ffd2f24ad"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/runtime/scripts/voice.py",
-      "sha256": "662ce08f64a4c15b829a36ce302446b58014fe0b5adf94c7c1090ef90f8cd6b2"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/动画代码/editor.css",
-      "sha256": "c4d7067b8123b5ec5ca475d69f64b8cf3b6aea8c4fe8ebeec7ef868b741260e6"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/动画代码/editor.js",
-      "sha256": "ee22e33e912e1a2122cd50578330b41bc7313182b3de385eaaa712469b1c1af5"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/动画代码/index.html",
-      "sha256": "28a6e220847ef3bc508d40361a5a7abceb9201ecdd612254b5221371a14d4d40"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/动画代码/renderer.js",
-      "sha256": "7da6baa418325a6a4b79ecab0e449ab389cb861b956ed03ac96dc53e2dddf0e8"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/1ce1db6eaf1d0c26a21c.svg",
-      "sha256": "1ce1db6eaf1d0c26a21c4516da8197693082236deda40ef7887aac35ce7ee237"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/3305e309eee64c94aff2.svg",
-      "sha256": "3305e309eee64c94aff2dad6e0374bf4ab1f08bf9501f5cf7aeb07f988b33ebd"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/3a46d73fbd1b54bbff0c.svg",
-      "sha256": "3a46d73fbd1b54bbff0c86c295cb933a1dbb9df4972d36b21e85722fa616126b"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/7840e8c2fb0ca7a0f073.svg",
-      "sha256": "7840e8c2fb0ca7a0f0733c35ce6f89cf184c97f638ecc055c4215335c79dafc5"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/7d99a33952eed7a1ae19.svg",
-      "sha256": "7d99a33952eed7a1ae1916c86c3abcc9c718369d7213d60c2dde8603882d5904"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/9b81822fc8cc8a0d7ca2.svg",
-      "sha256": "9b81822fc8cc8a0d7ca2ae035511c39f8f198523fde2590d1860f5c4a6c61997"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/aa40f02545a8638209c5.svg",
-      "sha256": "aa40f02545a8638209c5b4d07fe0a42c96b7eb75f08777016b3f0b6284b03249"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/e08a458952416dc98803.svg",
-      "sha256": "e08a458952416dc98803736eafab113f0be3053a480e221581918f9801dd1ce0"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/图片/f008a1c2ccf9f3e73578.svg",
-      "sha256": "f008a1c2ccf9f3e7357891a60206504d9e53505a59247c29c5e65ee04e56a3a7"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/工程数据.json",
-      "sha256": "611308f04aeb6eea044a686e98b976afe9a0c22e7defde61aa1b5b9bcdfb2f9e"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/编辑器.html",
-      "sha256": "2a4bac6df1217f58ff06fc5ba0b8da9c9e9d4c95ee9232bb06093d9a0978ea2b"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/配音/1cc57dc9ce4ba2bc3ad0.wav",
-      "sha256": "1cc57dc9ce4ba2bc3ad0b1afe9d07b79124f852386610c12464b3c7e4884cd34"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/配音/8738f87df4ec2d786c97.wav",
-      "sha256": "8738f87df4ec2d786c971501d4d65cdc76f44abe89e410b07be42769181b3599"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/配音/9b4ddbaee7984260cf8a.wav",
-      "sha256": "9b4ddbaee7984260cf8aaf66147739a39e1da756ed7bf45d24fbace92d65815a"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/配音/ace0188091b79b528053.wav",
-      "sha256": "ace0188091b79b5280530b119621ad23be28d569faee32b9119932d2635f94fc"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/配音/cbf273ad73050ab823a4.wav",
-      "sha256": "cbf273ad73050ab823a4590e4e88c8faa014e78c1e5a861366069dc47e1e7edc"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/配音/e9e8db8428a234f23b43.wav",
-      "sha256": "e9e8db8428a234f23b43748e5ec6844409dbd87a0bca504fc0bcaf34cf818955"
-    },
-    {
-      "path": "examples/notice-training/可编辑工程/配音/f3f2bab286d9e8bfec9d.wav",
-      "sha256": "f3f2bab286d9e8bfec9dca0767c2f2504b0a346570bcba38fd4689164491c1d7"
-    },
-    {
-      "path": "examples/notice-training/启动编辑器.cmd",
-      "sha256": "15276727773d72c8c410f05509bd47c4c3b17ff3146a2d2a36bebf0fcbca37ee"
-    },
-    {
-      "path": "examples/notice-training/启动编辑器.command",
-      "sha256": "70e000db15843d288872bacf7d39c60d369dccfe98232818033f62fef4ee384e"
-    },
-    {
-      "path": "examples/notice-training/启动编辑器.sh",
-      "sha256": "70e000db15843d288872bacf7d39c60d369dccfe98232818033f62fef4ee384e"
-    },
-    {
-      "path": "examples/notice-training/训练与推理可编辑示例.mp4",
-      "sha256": "ff1684abce6a9f5074d5e1e73c324daf7a3c868cadd45857007f8d608c4fcaa6"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/AI生成说明.txt",
-      "sha256": "510436e31854bbc540247d46dc4b4ad87bfa2326aef605c8970b69081b0fa3b8"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/交付清单.json",
-      "sha256": "eb72e849dad74c37fc15f69ba60945ef3097fce2b71cb8ee1808e348b530b5f6"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/教学与节奏检查.json",
-      "sha256": "0a7175389f3bb94e36876abdc6cfbeb5e39516a0761622353db856850ff9e15f"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/教材依据与覆盖.json",
-      "sha256": "5018ca6416d81a2ffe8b10ee58cc558756ee749cbbc2e2a9de76965e87c488f5"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/来源清单.json",
-      "sha256": "aff27b77f750cb127b4e01a1c74bd8ddabace77ca3fd4eb557b97f0fc853e5da"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/来源记录.md",
-      "sha256": "f660df54cd471cd06cdbd37eb885c5ed70ab1614562d43ff84c22122ac224bdc"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/核验记录.json",
-      "sha256": "fe1ed6791c4aa2b223617bc0d633eb0cfeb517a31aea850268bc5d2009f633f7"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/渲染记录.json",
-      "sha256": "4e01f31c328de8fc04abaf0e4dd88fd83255ef979112f09b59d08b7e038755a4"
-    },
-    {
-      "path": "examples/notice-training/资料与来源/自动检查.json",
-      "sha256": "1e3f4e08b8ddec81fc2e96c54ab0a0ed0d4e45b8bc0854ce47a3ed025288f126"
+      "sha256": "4137233a47a491e667073151de271ca8dac8e3ab29c73082466d1f2f9ccf15ee"
     },
     {
       "path": "references/01-intake-and-scope.md",
@@ -666,15 +362,15 @@
     },
     {
       "path": "references/02-teaching-and-script.md",
-      "sha256": "cf14f9f26ef1fa34bc0e8d91108406e25649ac73cdc043962b7ca39851f18aff"
+      "sha256": "b1a483aa05fb13db9d4be11b3ab8294db44fe44bb2cb779fd8ecb584ed261342"
     },
     {
       "path": "references/03-storyboard-and-media.md",
-      "sha256": "5b5ed73ccbc553a4ac686242bef857fca5e4beef8ef0a7f437dcf38e4b0637da"
+      "sha256": "899065e4cdbe72dc93e5c85317490dc53f81a2dc4d38a9336b1173001f806573"
     },
     {
       "path": "references/04-voice-and-timing.md",
-      "sha256": "b0191f15674ff3c9beb5a0ff822eb883b8510ea3dd12d1b5ef6b93691443cd4b"
+      "sha256": "f17d387bd462d4509d0a3e6d59893628f4926b71411bd762fee7fbb3e3de595d"
     },
     {
       "path": "references/05-editable-project.md",
@@ -686,19 +382,19 @@
     },
     {
       "path": "references/07-delivery-and-cleanup.md",
-      "sha256": "452c925c0994890eb1797a447c1b4a4c359b243741d7771aa247669a33a412c1"
+      "sha256": "69c7b4908a15c2e4bdbca847dcac22e56c62a1fc5937894d94d716de500a44f1"
     },
     {
       "path": "references/08-teaching-contract.md",
-      "sha256": "294a8d4009d2a82fafac18bce00e43e9253ba8f08103dfa5e4de88454515b334"
+      "sha256": "097e16814dad3fd10ce791f6436d82f4492b4938ddb3da845cdbd71af11b5c98"
     },
     {
       "path": "references/09-user-guide.md",
-      "sha256": "308fdeefb3f9fac6ae1ea9701cf611c6e7d74032c623e0270f6d0c0b840fc95a"
+      "sha256": "7b19a4d7bee56de46b6e7ab039e94ed101dc2ee997211b7dc335774d0500fec4"
     },
     {
       "path": "references/10-providers-and-avatar.md",
-      "sha256": "82055dac3cd4dab9fad530050d6d65807725a5dcce69d196f1fbda4ae89f177e"
+      "sha256": "d970cee88705cf9f2321b61ab1da87dc57d3bf0af3f96c84baaf5a6e39178bc1"
     },
     {
       "path": "references/11-breeze-api.md",
@@ -706,15 +402,19 @@
     },
     {
       "path": "references/12-captions-and-compositing.md",
-      "sha256": "9915df43cffcfe2579bc4c5be2509fea96ad909060fce2f4fe05758d64133530"
+      "sha256": "6d28ae5cb13bba93e5bafcba9463024dc178b8518cf4d8af9a0ccfe9f53698bc"
     },
     {
       "path": "references/13-lemo-opuscar.md",
-      "sha256": "a41bcffea0fe2ea77203fd8c6f16d0bbb9761a3d06c3021d954bea5d7ee6c4ae"
+      "sha256": "341ac78fe76b1b19d7430cfaa72a70f214c9578df5d65c147f0c93c2b0fdea9f"
     },
     {
       "path": "references/14-production-standard.md",
-      "sha256": "338f60342be32d833c838bf8f75bbabf6bbd861e99890594d6cd950ac2f302c7"
+      "sha256": "89450bff6cb5b0d569e5dbce1eaefb3c6fd9dbb9e80069d4c4d310c520b18d76"
+    },
+    {
+      "path": "references/15-defaults-and-examples.md",
+      "sha256": "7d8e353c2b4ac4ccfab476c249883a50ea6c5103627d1bc9c50ffa4fa85a9fbd"
     },
     {
       "path": "references/runtime.md",
@@ -738,7 +438,7 @@
     },
     {
       "path": "scripts/avatar.py",
-      "sha256": "7fb61425333f7d978a6fbd7b6c6a7ca84588c2219d84f857e5eb88a8b9267fa5"
+      "sha256": "f6088b0cb5bc4817cfca4d3a90c24d98b03e08fe37e37422424599b16ee593c0"
     },
     {
       "path": "scripts/breeze.py",
@@ -794,15 +494,15 @@
     },
     {
       "path": "scripts/project.py",
-      "sha256": "02f69e71cc0e16d7b5f6786daf749ee213d53107d3787a2f7d895fc6f4c5ca1f"
+      "sha256": "357dd77a639948b2071d237fb486c5f68f729f003e180fa8d510d550721a3960"
     },
     {
       "path": "scripts/quality.py",
-      "sha256": "f53588ae76ba3f1ad92d57396feec07639830b92f0042018b8fbc69e29e89888"
+      "sha256": "ced5121bd0e9e8f77bf0ade6862209c5557a2ca79d562443d6e10ebe1a8d4db6"
     },
     {
       "path": "scripts/render.py",
-      "sha256": "17660e002620be91e0f87d3ccd56520e923e3f34ec7e1e1ad7599a32f6dee1cf"
+      "sha256": "cc566346c330e30a6849e567ef8b9dafcfdb74f92bb1c535373fe70376f15e05"
     },
     {
       "path": "scripts/serve.py",
@@ -814,7 +514,7 @@
     },
     {
       "path": "scripts/smoke_test.py",
-      "sha256": "a06e3c12f4779776b798fb8b15c83f9fa5afb064dc5bd368f428445c7520b65a"
+      "sha256": "4d3f6a72a2d58c7f9d7e9f2a11eb7754c86d6ba3417b9006994f7ca4d9beb971"
     },
     {
       "path": "scripts/validate.py",
@@ -901,6 +601,10 @@
       "sha256": "2fc219d9e4760e5a764e4ce1d291cb7f3745bf2d89da4a84ddff4a92c812f499"
     },
     {
+      "path": "tests/evidence/v1.9-generic-skill.json",
+      "sha256": "d33365db1025a363d7ba93ca3d2e7129b969073f616b638825555c2a89998dd7"
+    },
+    {
       "path": "tests/run_checks.py",
       "sha256": "d8033ceb39dc1e40d06e5a01bb964725882f07c937d7c6a40751f3a664c8d13e"
     },
@@ -915,6 +619,10 @@
     {
       "path": "tests/test_components.py",
       "sha256": "24e42b34d61baf400fc4ffc29ce1178bd6c787d27b3a7536f9f66cb02afd27a2"
+    },
+    {
+      "path": "tests/test_generic_defaults.py",
+      "sha256": "1d69a762918305b43c89a27ad0608fd7f6078ed646dfa308a1cebf7ed558ad86"
     },
     {
       "path": "tests/test_providers.py",
@@ -938,7 +646,7 @@
     },
     {
       "path": "使用与验证.txt",
-      "sha256": "7062e3fad9fc24a404e5786c31c68159451c868f91e3c51ae7eb4d907f20686d"
+      "sha256": "29fe46b4f0aae6396878210ec0e182be4bbefbfda74a7d7860a1a37c0069b9a8"
     },
     {
       "path": "安装环境.cmd",
@@ -954,7 +662,7 @@
     },
     {
       "path": "验收记录.json",
-      "sha256": "8912a04e77507b1b99e6d67b565865ff056c418ea08ddd44e8a0a77db4045be5"
+      "sha256": "1424a2d4acec53c0e5932d18de7431dd9685589fe093858beca8643d35c1e970"
     }
   ]
 }

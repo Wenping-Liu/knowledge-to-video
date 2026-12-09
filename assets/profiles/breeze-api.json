@@ -1,21 +1,20 @@
 {
-  "name": "曦曦白底漫画与Breeze自选音色",
+  "name": "通用教学配音 breeze-api",
   "audience": "零基础、初中生也能理解",
-  "background": "#FFFFFF",
+  "background": "#F4EAD5",
   "palette": [
-    "#171717",
-    "#FFCE45",
-    "#F07846",
-    "#82B8CB"
+    "#2B2420",
+    "#E4613F",
+    "#E8B43A",
+    "#3FA7A0",
+    "#8ACFC6"
   ],
-  "style": "参考已确认样片：粗墨线漫画物件、浅色纸张、橙黄强调；对象演示为主，画面只留短定义、关键词和案例必要数据",
-  "opening": "大家好，我是曦曦，今天我们要学习……",
-  "closing": "本节课我们学习了……，它就是……。本节课的学习就到这里了，同学们再见。",
+  "style": "Mid-century Cartoon 连续对象动画 平面色层 断墨轮廓 利落主动作 平滑镜头",
+  "opening": "同学们大家好，今天我们要学习……",
+  "closing": "刚刚我们学习了……。本知识点的学习就到这里，同学们再见。",
   "narrationSubtitles": false,
   "characterEnabled": false,
-  "excludedScreenTerms": [
-    "happyllm"
-  ],
+  "excludedScreenTerms": [],
   "leadIn": 0.28,
   "gapAfter": 0.65,
   "voice": {
@@ -28,6 +27,6 @@
     "speed": 1
   },
   "maxIdleSeconds": 5,
-  "referenceStyle": "第二课样片：文字怎样变成模型的输入（Serena版），白底漫画物件与少量关键词",
+  "referenceStyle": "Mid-century Cartoon 连续物件机制动画 默认不加载任何机构背景或标识",
   "screenTextMode": "keywords-and-data"
 }

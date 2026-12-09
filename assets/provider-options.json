@@ -5,7 +5,7 @@
       "id": "qwen-serena",
       "name": "Qwen3-TTS 1.7B Serena",
       "status": "local-generation-verified",
-      "profile": "profiles/xixi-comic-serena.json",
+      "profile": "profiles/generic-midcentury-serena.json",
       "cost": "无按次云API费；自备计算资源",
       "sendsNarration": false
     },
@@ -40,13 +40,20 @@
     "directModelAPI": "项目未捆绑独立LLM API网关，不能仅填模型名就自动接入"
   },
   "avatar": {
-    "name": "曦曦",
-    "default": "off",
-    "implemented": "透明PNG独立图层，可改位置、尺寸、显隐",
-    "notImplemented": [
-      "自动口型同步",
-      "从任意真人照片自动生成数字人"
+    "name": "使用者提供的讲解人物",
+    "default": "not-bundled",
+    "implemented": "授权PNG独立actor层 可改名称位置尺寸与显隐；已有嘴型精灵可按当前有效音频刷新近似口型；Alpha透明导出须验证",
+    "requires": [
+      "授权角色素材",
+      "需要口型时提供嘴型精灵及当前配音",
+      "项目动作与构图实现"
     ],
-    "alphaVideo": "可作为剪映独立角色轨导入；当前clip帧缓存不保留Alpha"
+    "notImplemented": [
+      "仅凭任意PNG自动生成动态数字人",
+      "从任意真人照片自动生成数字人",
+      "音素级精确3D口型"
+    ],
+    "alphaVideo": "Alpha WebM；普通clip的JPEG帧缓存不保留Alpha",
+    "localTest": "沐曦课程使用曦曦 CC 并非通用默认素材"
   }
 }

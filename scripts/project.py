@@ -21,13 +21,13 @@ def create(out,title,profile=None):
     for folder in ['图片','案例视频','配音']:(root/folder).mkdir()
     for folder in ['剪映素材/分镜配音','剪映素材/分镜画面参考','资料与来源']:(out/folder).mkdir(parents=True)
     explicit_profile=profile is not None
-    profile=read(profile or SKILL/'assets/profiles/xixi-midcentury-serena.json')
+    profile=read(profile or SKILL/'assets/profiles/generic-midcentury-serena.json')
     cfg=settings(None)
     if not explicit_profile and cfg.get('voiceBackend') in ['mlx','qwen']:profile['voice']['backend']=cfg['voiceBackend']
-    p={'schemaVersion':1,'title':title,'revision':1,'canvas':{'width':1280,'height':720,'fps':30},'profile':profile,'voice':profile['voice'],'approvals':{'sample':{'status':'pending','evidence':''}},'sources':[],'coverage':[],'review':{},'scenes':[{'id':'s01','title':'待编写的教学分镜','narration':'大家好，我是曦曦，今天我们要学习，请填写本节知识点。','leadIn':profile['leadIn'],'gapAfter':profile['gapAfter'],'duration':8,'audio':None,'sourceIds':[],'layers':[{'id':'title','type':'text','text':title,'fontSize':54,'fill':'#171717','x':100,'y':70,'width':1080,'height':160,'scale':1,'visible':True},{'id':'object','type':'shape','shape':'rect','x':140,'y':320,'width':300,'height':220,'scale':1,'fill':'#FFCE45','dots':True,'visible':True,'keyframes':[{'at':0,'x':140},{'at':3,'x':760},{'at':6,'x':140}]}]}]}
+    p={'schemaVersion':1,'title':title,'revision':1,'canvas':{'width':1280,'height':720,'fps':30},'profile':profile,'voice':profile['voice'],'approvals':{'sample':{'status':'pending','evidence':''}},'sources':[],'coverage':[],'review':{},'scenes':[{'id':'s01','title':'待编写的教学分镜','narration':'同学们大家好，今天我们要学习，请填写本节知识点。','leadIn':profile['leadIn'],'gapAfter':profile['gapAfter'],'duration':8,'audio':None,'sourceIds':[],'layers':[{'id':'title','type':'text','text':title,'fontSize':54,'fill':'#171717','x':100,'y':70,'width':1080,'height':160,'scale':1,'visible':True},{'id':'object','type':'shape','shape':'rect','x':140,'y':320,'width':300,'height':220,'scale':1,'fill':'#FFCE45','dots':True,'visible':True,'keyframes':[{'at':0,'x':140},{'at':3,'x':760},{'at':6,'x':140}]}]}]}
     p['export']={'mode':'knowledge','captions':bool(profile.get('narrationSubtitles',False)),'allowComposite':False}
     p['separateAvatar']=bool(profile.get('separateAvatar',False))
-    p['teaching']={'version':1,'objective':'','anchor':{'id':'','situation':'','question':'','resolution':''},'claims':[],'concepts':[],'maxIdleSeconds':5,'openingPrefix':'大家好，我是曦曦，今天我们要学习','closingPhrase':'本节课的学习就到这里了，同学们再见。'}
+    p['teaching']={'version':1,'objective':'','anchor':{'id':'','situation':'','question':'','resolution':''},'claims':[],'concepts':[],'maxIdleSeconds':5,'openingPrefix':'同学们大家好，今天我们要学习','closingPhrase':'本知识点的学习就到这里，同学们再见。'}
     write(root/'工程数据.json',p);write(root/'runtime.settings.json',{k:cfg.get(k,'') for k in ['python','ffmpeg','ffprobe','chromium','modelPath','voiceBackend','device','dtype','alignmentModelPath']})
     install_runtime(root)
     (out/'资料与来源/AI生成说明.txt').write_text('待制作：逐项记录实际生成的文字、图片、声音、模型、提示词和使用限制。\n',encoding='utf-8')

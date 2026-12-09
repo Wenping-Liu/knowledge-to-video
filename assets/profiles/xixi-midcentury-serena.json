@@ -40,5 +40,6 @@
   "videoUnit": "knowledge-point",
   "definitionPolicy": "first-formal-explanation-once-per-concept",
   "avatarPolicy": "导入授权人物素材后在旁区同步 不烘焙进知识画面",
-  "maxVideoSeconds": 300
+  "maxVideoSeconds": 300,
+  "usage": "沐曦课程历史测试配置 显式指定时使用 不代表通用默认 不含角色或品牌原始素材"
 }

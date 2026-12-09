@@ -1,0 +1,143 @@
+{
+  "purpose": "历史白底漫画风格参考 非当前课程成片 不包含机构背景或人物原始素材",
+  "files": [
+    {
+      "file": "001-一份秋游通知里的问题.png",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/001-一份秋游通知里的问题.png",
+      "sha256": "ea258508cfdf0a5d9a7d662f8d7ccafe974118cc5860fd9c877240458276485f",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "001-一份秋游通知里的问题.svg",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/001-一份秋游通知里的问题.svg",
+      "sha256": "a366208beaf550d1afeb607f2371842df31c3091423fac74c85ef6da46dc67a5",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "002-先给文字助手下定义.png",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/002-先给文字助手下定义.png",
+      "sha256": "04002b4cce33e3b0a5b31b124934d4e514d54164312d696ccd88ebf41e8bd3ae",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "002-先给文字助手下定义.svg",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/002-先给文字助手下定义.svg",
+      "sha256": "75b40312813da7aa3dc53fd617a0e110f8c47cf8e59fb3b9b1f87b26b0b826e7",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "003-训练怎样改变模型.png",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/003-训练怎样改变模型.png",
+      "sha256": "869ddaad1948e9bf0403b883c5e43f83078350f4291bfc2f355b0d77208aa7cc",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "003-训练怎样改变模型.svg",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/003-训练怎样改变模型.svg",
+      "sha256": "9978b474e52a7b64e804f183279c993f046f72749053a64a96f312ddf7ef1a4b",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "004-参数是什么，类比到哪里.png",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/004-参数是什么，类比到哪里.png",
+      "sha256": "98a0ccfd75860c22c480ca6b6e39d62dcdc02e5e7748a8bb61bb699f73c33892",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "004-参数是什么，类比到哪里.svg",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/004-参数是什么，类比到哪里.svg",
+      "sha256": "cf47936fc64d2748782d8a7faf4e3911e9e9eece3047f546e99182534c805f23",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "005-推理怎样写出摘要.png",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/005-推理怎样写出摘要.png",
+      "sha256": "f3f2c82cd55e7d13013e3150e2fdb79d7a0e246f5100a6e5fe9134274d7edd14",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "005-推理怎样写出摘要.svg",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/005-推理怎样写出摘要.svg",
+      "sha256": "3cf0c4ae66c7cb3ffbf9b87edc7cad004434f5474d8048f8db7f2923ea9fed21",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "006-通知变成照片又怎样.png",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/006-通知变成照片又怎样.png",
+      "sha256": "7fcf2360f3c8e2b21622d89849e098afa543ca5c99dc984bc836348d245ab83a",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "006-通知变成照片又怎样.svg",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/006-通知变成照片又怎样.svg",
+      "sha256": "76feec292430bf1cf2a6e36239db0b7a7f18cd2b431c115f422000491b6c7d3c",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "007-回到最初的通知.png",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/007-回到最初的通知.png",
+      "sha256": "32b6f78030fdffba9f2030385395fc26b9a0f2fb0f1abfe5e15f2374d27ae91c",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "007-回到最初的通知.svg",
+      "previousGitPath": "examples/notice-training/剪映素材/分镜画面参考/007-回到最初的通知.svg",
+      "sha256": "f702f5b70e7a41adcd0345818f88c4f163d64db380e4c17ac31dcd909c4e3fef",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "1ce1db6eaf1d0c26a21c.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/1ce1db6eaf1d0c26a21c.svg",
+      "sha256": "1ce1db6eaf1d0c26a21c4516da8197693082236deda40ef7887aac35ce7ee237",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "3305e309eee64c94aff2.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/3305e309eee64c94aff2.svg",
+      "sha256": "3305e309eee64c94aff2dad6e0374bf4ab1f08bf9501f5cf7aeb07f988b33ebd",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "3a46d73fbd1b54bbff0c.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/3a46d73fbd1b54bbff0c.svg",
+      "sha256": "3a46d73fbd1b54bbff0c86c295cb933a1dbb9df4972d36b21e85722fa616126b",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "7840e8c2fb0ca7a0f073.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/7840e8c2fb0ca7a0f073.svg",
+      "sha256": "7840e8c2fb0ca7a0f0733c35ce6f89cf184c97f638ecc055c4215335c79dafc5",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "7d99a33952eed7a1ae19.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/7d99a33952eed7a1ae19.svg",
+      "sha256": "7d99a33952eed7a1ae1916c86c3abcc9c718369d7213d60c2dde8603882d5904",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "9b81822fc8cc8a0d7ca2.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/9b81822fc8cc8a0d7ca2.svg",
+      "sha256": "9b81822fc8cc8a0d7ca2ae035511c39f8f198523fde2590d1860f5c4a6c61997",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "aa40f02545a8638209c5.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/aa40f02545a8638209c5.svg",
+      "sha256": "aa40f02545a8638209c5b4d07fe0a42c96b7eb75f08777016b3f0b6284b03249",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "e08a458952416dc98803.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/e08a458952416dc98803.svg",
+      "sha256": "e08a458952416dc98803736eafab113f0be3053a480e221581918f9801dd1ce0",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    },
+    {
+      "file": "f008a1c2ccf9f3e73578.svg",
+      "previousGitPath": "examples/notice-training/可编辑工程/图片/f008a1c2ccf9f3e73578.svg",
+      "sha256": "f008a1c2ccf9f3e7357891a60206504d9e53505a59247c29c5e65ee04e56a3a7",
+      "previousCommit": "217a15b09f5aa16407e5cc9452456db06eb850c6"
+    }
+  ]
+}

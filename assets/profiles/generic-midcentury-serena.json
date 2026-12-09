@@ -1,0 +1,62 @@
+{
+  "name": "通用 Mid-century Cartoon 与 Serena",
+  "audience": "零基础、初中生也能理解",
+  "background": "#F4EAD5",
+  "palette": [
+    "#2B2420",
+    "#E4613F",
+    "#E8B43A",
+    "#3FA7A0",
+    "#8ACFC6"
+  ],
+  "style": "Mid-century Cartoon 连续对象动画 平面色层 断墨轮廓 利落主动作 平滑镜头",
+  "opening": "同学们大家好，今天我们要学习……",
+  "closing": "刚刚我们学习了……。本知识点的学习就到这里，同学们再见。",
+  "narrationSubtitles": false,
+  "characterEnabled": false,
+  "excludedScreenTerms": [],
+  "leadIn": 0.28,
+  "gapAfter": 0.65,
+  "voice": {
+    "backend": "mlx",
+    "modelFamily": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speaker": "Serena",
+    "language": "Chinese",
+    "instruction": "用标准普通话，像一位亲切、清晰的年轻女老师，面对初中生娓娓道来地讲解。每段起句从容，开头的短语稍缓，再顺着句意进入适中的正常语速。语气温和自然，语流连贯，按完整意思停顿，重点词轻轻强调。",
+    "temperature": 0.65,
+    "seed": 42,
+    "speed": 1.0
+  },
+  "maxIdleSeconds": 5,
+  "referenceStyle": "Mid-century Cartoon 连续物件机制动画 默认不加载任何机构背景或标识",
+  "screenTextMode": "first-definition-keywords-and-data",
+  "subtitlePolicy": {
+    "punctuation": false,
+    "maxChars": 20,
+    "preferredChars": 16
+  },
+  "separateAvatar": true,
+  "defaultExportMode": "knowledge",
+  "videoUnit": "knowledge-point",
+  "definitionPolicy": "first-formal-explanation-once-per-concept",
+  "avatarPolicy": "使用者提供已授权人物和嘴型素材 独立旁区同步 不预置人物身份",
+  "maxVideoSeconds": 300,
+  "deliveryPolicy": {
+    "unit": "knowledge-point",
+    "maxSecondsIncludingBookends": 300,
+    "primary": "per-point-composite",
+    "components": [
+      "opening",
+      "knowledge-animation",
+      "configured-dynamic-avatar",
+      "narration",
+      "short-captions",
+      "configured-background",
+      "recap",
+      "ending"
+    ],
+    "backgroundFallback": "neutral-solid-color",
+    "privateAssetsBundled": false,
+    "note": "制作验收合同 非自动启用开关 characterEnabled与allowComposite只表示素材和合成实现是否就绪"
+  }
+}

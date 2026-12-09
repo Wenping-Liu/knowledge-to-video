@@ -95,7 +95,7 @@ def inspect(p,root=None,stage='timing'):
     for c in concepts:
         if not all(c.get(k) for k in ['term','definition','boundary','sceneId','claimId']):errors.append('概念缺少定义、边界或场景/断言引用')
         if c.get('sceneId') not in byid or c.get('claimId') not in claims:errors.append('概念引用不存在的场景或断言')
-    opening=plan.get('openingPrefix','大家好，我是曦曦，今天我们要学习')
+    opening=plan.get('openingPrefix','大家好')
     closing=plan.get('closingPhrase','本节课的学习就到这里了，同学们再见。')
     if scenes and not scenes[0].get('narration','').startswith(opening):errors.append('开头须先问好并明确学习主题：'+opening)
     if scenes and (not scenes[-1].get('narration','').endswith(closing) or not any(marker in scenes[-1].get('narration','') for marker in plan.get('recapMarkers',['本节课我们学习了']))):errors.append('结尾须回收本节机制并使用约定告别语')

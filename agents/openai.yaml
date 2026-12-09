@@ -1,4 +1,4 @@
 interface:
   display_name: "知识点讲解视频制作"
-  short_description: "将整课或指定知识点制作成连贯动画、独立人物轨、字幕与可编辑HTML"
-  default_prompt: "使用 $knowledge-to-video，先核验导学单并写连续讲稿与分镜，再按当前系列制作每个知识点五分钟以内的独立视频，流程主题先总览再逐步讲解和总结，提供可编辑HTML、独立人物与字幕及当前知识点合成导出。"
+  short_description: "每知识点独立合成视频与可编辑HTML，人物、声音、底图可替换"
+  default_prompt: "使用 $knowledge-to-video，先核验导学单并写连续讲稿，再制作每知识点五分钟内的独立动画与合成视频。默认Mid-century Cartoon和Serena，人物由我提供，背景无机构标识；引入、知识动画、动态人物、短字幕、回顾及首尾完整，首屏可导出当前知识点MP4，另交可编辑HTML与独立轨。"

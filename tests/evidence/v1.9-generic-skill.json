@@ -1,0 +1,216 @@
+{
+  "version": "1.9.0",
+  "date": "2026-12-09",
+  "platform": "Darwin arm64",
+  "genericDefaults": {
+    "profile": "assets/profiles/generic-midcentury-serena.json",
+    "institutionBackgroundBundled": false,
+    "institutionLogoBundled": false,
+    "fixedCharacterBundled": false,
+    "avatarSource": "user-authorized assets",
+    "background": "neutral solid or user-supplied PPT",
+    "style": "Mid-century Cartoon",
+    "voice": "Qwen3-TTS-12Hz-1.7B-CustomVoice Serena",
+    "delivery": "per knowledge-point composite with bookends, dynamic avatar when configured, knowledge animation, one narration, short captions, background and recap"
+  },
+  "localProductionCase": {
+    "institution": "沐曦 MetaX",
+    "lesson": 5,
+    "point": 3,
+    "title": "常见知识库项目",
+    "character": "曦曦 CC authorized cartoon cat",
+    "voice": {
+      "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "speaker": "Serena",
+      "backend": "mlx"
+    },
+    "projectRevision": 13,
+    "compositeSHA256": "2f9255ee110e6a8c37cb20a211cfba70b01888bfeda102d78f614cdbeb058ef3",
+    "compositeBytes": 6391844,
+    "durationSeconds": 143.56666666666666,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "priorTechnicalRecord": {
+      "duration": 143.567,
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 1
+      },
+      "rms": 0.14346365460586186,
+      "loudness": {
+        "input_i": "-16.00",
+        "input_tp": "-1.97",
+        "input_lra": "2.60",
+        "input_thresh": "-26.50",
+        "output_i": "-15.97",
+        "output_tp": "-1.00",
+        "output_lra": "2.70",
+        "output_thresh": "-26.48",
+        "normalization_type": "dynamic",
+        "target_offset": "-0.03"
+      },
+      "fullDecode": true,
+      "errors": []
+    },
+    "priorRecordListeningStatus": "pending",
+    "observedFrameTimesSeconds": [
+      1,
+      10,
+      45,
+      136,
+      142.8
+    ],
+    "inspection": "Read real project/configuration and existing render record; compare SHA; inspect opening, dual, focus, recap and ending frames. Not a new full playback/listening review.",
+    "privateBrandedCompositePublished": false
+  },
+  "publicKnowledgeTrack": {
+    "id": "current-knowledge",
+    "title": "第五课 知识点3 常见知识库项目",
+    "clip": "media/current-knowledge.mp4",
+    "poster": "media/current-knowledge.jpg",
+    "durationSeconds": 136.57,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "sha256": "b19dee5d44ded6f32f3bd528d9c77cb05285aaa761accd00a89dd34ae60715b0",
+    "sourceRevision": 13,
+    "style": "Mid-century Cartoon",
+    "character": null,
+    "voice": {
+      "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "speaker": "Serena",
+      "backend": "mlx"
+    },
+    "components": [
+      "知识动画",
+      "当前Serena旁白",
+      "必要知识标注"
+    ],
+    "rights": "课程知识动画展示 原始教材及第三方素材各自保留许可 不附人物或机构原始素材",
+    "inspection": "公开轨核对SHA与代表帧 完整合成检查另见测试证据",
+    "fullTechnicalDecode": "pass"
+  },
+  "cleanup": {
+    "removedOldDemoMP4": [
+      "training.mp4",
+      "evaluation.mp4",
+      "lora.mp4",
+      "rag.mp4",
+      "project-demo.mp4"
+    ],
+    "removedOldExecutableExample": "examples/notice-training",
+    "preservedImageAndSVGDestination": "assets/style-reference/notice-training",
+    "historicalReadmeImagesVoiceTutorialProfilesPreserved": true,
+    "localFinalCoursesModified": false,
+    "preservedOldPNGAndSVGCount": 23
+  },
+  "currentChecks": {
+    "status": "pass",
+    "skillFormat": "pass",
+    "unitTests": {
+      "passed": 75,
+      "failed": 0
+    },
+    "browserAndVideoRegression": {
+      "passed": 44,
+      "failed": 0,
+      "audio": "explicit synthetic technical tones; not new classroom narration"
+    },
+    "genericPageAndActorRouting": {
+      "pageErrors": [],
+      "genericPrompt": true,
+      "briefDownload": true,
+      "briefRestore": true,
+      "voiceChoices": true,
+      "promptDownload": true,
+      "video": {
+        "width": 1280,
+        "height": 720,
+        "duration": 136.566667
+      },
+      "mobileNoHorizontalOverflow": true,
+      "independentActorPixels": {
+        "knowledge": [
+          244,
+          234,
+          213,
+          255
+        ],
+        "avatar": [
+          255,
+          100,
+          50,
+          255
+        ],
+        "composite": [
+          255,
+          100,
+          50,
+          255
+        ]
+      }
+    },
+    "exportContract": {
+      "fixture": "synthetic technical tone; not narration or a teaching-quality review",
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "firstScreen": true,
+          "uncovered": true,
+          "outsideAside": true,
+          "scrollY": 0
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "firstScreen": true,
+          "uncovered": true,
+          "outsideAside": true,
+          "scrollY": 0
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "firstScreen": true,
+          "uncovered": true,
+          "outsideAside": true,
+          "scrollY": 0
+        }
+      ],
+      "pageErrors": [],
+      "unconfiguredCompositeExplainsMissingSetup": true,
+      "actualMP4Download": true,
+      "downloadName": "合成导出技术验证-合成版.mp4",
+      "downloadBytes": 42364,
+      "downloadSHA256": "6278dca268c7ce97a00b4fc0195699ef75373517ad5e173777161b92de76e7d2",
+      "originalProjectPreserved": true,
+      "separateShortSRTDownload": true,
+      "currentModeCompositeAlsoPackagesAndValidates": true,
+      "staleNarrationBlocksOldExport": true,
+      "offlineSaveExplainsLocalRenderingRequirement": true,
+      "downloadsRequireSessionToken": true,
+      "status": "pass",
+      "buttonLabel": "导出当前知识点视频 MP4"
+    },
+    "documentation": {
+      "localLinksChecked": 85,
+      "brokenLinks": []
+    },
+    "retiredVisualAssetsPreservedByteForByte": 23,
+    "gitWhitespaceCheck": "pass"
+  },
+  "limits": [
+    "No new full human listening or classroom-effect claim",
+    "Generic scaffold needs authored animation, mouth assets and composition; no automatic arbitrary-avatar generator",
+    "Private brand source assets excluded; historical reference images are not default assets"
+  ]
+}

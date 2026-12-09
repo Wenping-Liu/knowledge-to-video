@@ -11,7 +11,7 @@
     "claims": [{"id":"c-train","text":"训练根据误差更新参数","sourceId":"book","locator":"教材相关章小节","evidence":"从实际材料摘录支持该断言的短句","treatment":"paraphrase"}],
     "concepts": [{"term":"训练","definition":"用数据和误差调整模型参数的过程","boundary":"练习的比喻只说明反复调整，不代表模型有人的学习体验","sceneId":"s02","claimId":"c-train"}],
     "maxIdleSeconds": 5,
-    "openingPrefix": "大家好，我是曦曦，今天我们要学习",
+    "openingPrefix": "同学们大家好，今天我们要学习",
     "closingPhrase": "本节课的学习就到这里了，同学们再见。"
   }
 }

@@ -27,7 +27,7 @@ function compose(canvas,p,time){
    if(!cover){const off=document.createElement('canvas');baseRender(off,select(l=>!String(l.exportRole||'').startsWith('background')&&!['brandTitle','actor','mouth'].includes(l.exportRole)),time);c.drawImage(off,30,110,950,534);}
    const actor=document.createElement('canvas');baseRender(actor,{...select(l=>['actor','mouth'].includes(l.exportRole)||(cover&&f.i===0&&l.exportRole==='brandTitle')),transparent:true},time);c.drawImage(actor,0,0);
  }
- if(p.export.captions!==false){const cue=(f.s.audio?.text===f.s.narration?f.s.audio?.cues:[])?.find(x=>f.t>=f.s.leadIn+x.start&&f.t<f.s.leadIn+x.end);if(cue){const c=canvas.getContext('2d'),text=cleanCaption(cue.displayText||cue.text);c.font='600 30px "PingFang SC","Microsoft YaHei",sans-serif';c.textAlign='center';c.textBaseline='middle';const width=c.measureText(text).width;c.fillStyle='rgba(14,8,36,.84)';c.beginPath();c.roundRect((W-width)/2-24,H-62,width+48,48,12);c.fill();c.fillStyle='#fff';c.fillText(text,W/2,H-38);}}
+ if(p.export.captions!==false){const cue=(f.s.audio?.text===f.s.narration?f.s.audio?.cues:[])?.find(x=>f.t>=f.s.leadIn+x.start&&f.t<f.s.leadIn+x.end);if(cue){const c=canvas.getContext('2d'),text=cleanCaption(cue.displayText||cue.text);c.font='600 30px "PingFang SC","Microsoft YaHei",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.65)';c.strokeText(text,W/2,H-38);c.fillStyle='#fff';c.fillText(text,W/2,H-38);}}
  return f;
 }
 // Cache the decoded Image as well as its Promise so render() remains synchronous and deterministic.

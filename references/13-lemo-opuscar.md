@@ -1,6 +1,6 @@
 # Lemo-Opuscar 与短动作
 
-用户指定该库或 Mid-century Cartoon 等风格时，先读安装的lemo-opuscar/SKILL.md及其doctor输出，再读原风格STYLE.md。宿主入口使用Codex适配版，不运行Claude CLI，不改变宿主模型。保留本Skill的连续讲稿、资料依据、短句无标点字幕、知识动画与曦曦分轨、品牌底色按需启用要求。
+用户指定该库或 Mid-century Cartoon 等风格时，先读安装的lemo-opuscar/SKILL.md及其doctor输出，再读原风格STYLE.md。宿主入口使用Codex适配版，不运行Claude CLI，不改变宿主模型。保留本Skill的连续讲稿、资料依据、短句无标点字幕、知识动画与讲解人物分轨、品牌底色按需启用要求。
 
 先写TREATMENT.md再读演示技术，不拿示范content.json替换文字当新片。Mid-century Cartoon使用错版色层、断墨轮廓、平面阴影、原子时代配色、编号章和圆形局部特写。其有限动画姿态/色版可按约12fps更新，但镜头与路径按输出帧率连续绘制，细微版色变化不得移动文字和连线端点；不能将有限动画误解为整个播放器卡帧。
 

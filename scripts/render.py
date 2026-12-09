@@ -14,7 +14,7 @@ def render(path,out=None,height=None,fps=None,progress=lambda m:print(m,flush=Tr
         teaching=inspect(p,root,'timing')
         if teaching['errors']:raise ValueError('教学计时检查未通过：\n'+'\n'.join(teaching['errors']))
     alpha=p.get('export',{}).get('mode')=='avatar'
-    destination=Path(out).resolve() if out else root.parent/(slug(p['title'])+('-曦曦透明.webm' if alpha else '-合成版.mp4' if p.get('export',{}).get('mode')=='composite' else '.mp4'));
+    destination=Path(out).resolve() if out else root.parent/(slug(p['title'])+('-人物透明.webm' if alpha else '-合成版.mp4' if p.get('export',{}).get('mode')=='composite' else '.mp4'));
     if alpha and destination.suffix.lower()!='.webm':raise ValueError('透明口型轨请使用.webm扩展名')
     destination.parent.mkdir(parents=True,exist_ok=True)
     from playwright.sync_api import sync_playwright
