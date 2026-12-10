@@ -25,7 +25,7 @@ def main(a):
             r=fn();checks.append({'name':name,'status':'pass','detail':r});write(run/'checks.json',{'checks':checks,'passed':sum(x['status']=='pass' for x in checks),'failed':sum(x['status']=='fail' for x in checks),'status':'running'})
         except Exception as e:
             checks.append({'name':name,'status':'fail','error':str(e)});write(run/'checks.json',{'checks':checks,'passed':sum(x['status']=='pass' for x in checks),'failed':1,'status':'fail'});raise
-    path=create(run/'01-电路示例','电路中的电流（功能测试）');root=path.parent;p=read(path);p.pop('teaching',None)
+    path=create(run/'01-电路示例','电路中的电流（功能测试）',SKILL/'assets/profiles/generic-midcentury-serena.json');root=path.parent;p=read(path);p.pop('teaching',None)
     p['canvas']={'width':960,'height':540,'fps':12};p['scenes'][0].update(title='电荷移动',narration='电流表示电荷的定向移动。')
     p['scenes'][0]['layers']=[{'id':'wire','type':'shape','shape':'rect','x':60,'y':220,'width':840,'height':90,'scale':1,'visible':True,'fill':'#FFCE45','dots':True},{'id':'charge','type':'shape','shape':'circle','x':100,'y':230,'width':70,'height':70,'scale':1,'visible':True,'fill':'#F07846','keyframes':[{'at':0,'x':100},{'at':2.72,'x':750}]},{'id':'label','type':'text','text':'电荷沿导线定向移动','x':80,'y':70,'width':800,'height':100,'scale':1,'fontSize':42,'fill':'#171717','visible':True}]
     p['scenes'].append(copy.deepcopy(p['scenes'][0]));p['scenes'][1].update(id='s02',title='比喻的边界',narration='水流帮助理解流动，电荷沿电路移动。')

@@ -9,7 +9,7 @@
 | BreezeBlue 自选音色 | 同步REST适配器与音频导入；[图文教程](../docs/breeze/README.md) | 账号Key和有权访问的Voice ID；详见[Breeze接入](11-breeze-api.md) |
 | 其他声音或教师本人录音 | 导入音频 | 需确认声音授权与文稿一致，重新校准并核听；不会自动克隆真人 |
 
-通用默认Qwen profile为`assets/profiles/generic-midcentury-serena.json`；`xixi-midcentury-serena.json`和`xixi-comic-serena.json`只作历史测试配置；Azure为`azure-xiaoxiao.json`；Breeze API为`breeze-api.json`，手动导入为`breeze-import.json`。创建工程时：
+默认Qwen profile为`assets/profiles/xixi-midcentury-serena.json`并自动加载内置素材；`generic-midcentury-serena.json`是无品牌可选配置，`xixi-comic-serena.json`为漫画可选配置；Azure为`azure-xiaoxiao.json`；Breeze API为`breeze-api.json`，手动导入为`breeze-import.json`。创建工程时：
 
 ```sh
 python3 scripts/project.py init --out 我的知识点 --title 我的知识点 --profile assets/profiles/azure-xiaoxiao.json

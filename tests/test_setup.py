@@ -68,7 +68,7 @@ class SetupTests(unittest.TestCase):
     def test_new_project_inherits_runtime(self):
         from project import create
         write(runtime_home()/'runtime.settings.json',{'voiceBackend':'qwen','python':'configured-python','modelPath':'configured-model','device':'cuda:0','dtype':'float16'})
-        p=create(self.root/'new-lesson','新的课程');self.assertEqual(read(p)['voice']['backend'],'qwen');self.assertEqual(read(p.parent/'runtime.settings.json')['python'],'configured-python')
+        p=create(self.root/'new-lesson','新的课程');self.assertEqual(read(p)['voice']['backend'],'qwen');self.assertEqual(read(p.parent/'runtime.settings.json'),{})
     def test_requirements_are_separate(self):
         self.assertNotIn('qwen-tts',(SKILL/'requirements/voice-mlx.txt').read_text());self.assertNotIn('mlx-audio',(SKILL/'requirements/voice-qwen.txt').read_text())
 

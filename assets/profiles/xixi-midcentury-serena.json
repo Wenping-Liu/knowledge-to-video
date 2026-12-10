@@ -13,12 +13,12 @@
   "opening": "大家好，我是曦曦，今天我们要学习……",
   "closing": "本节课我们学习了……，它就是……。本节课的学习就到这里了，同学们再见。",
   "narrationSubtitles": false,
-  "characterEnabled": false,
+  "characterEnabled": true,
   "excludedScreenTerms": [],
   "leadIn": 0.28,
   "gapAfter": 0.65,
   "voice": {
-    "backend": "mlx",
+    "backend": "auto",
     "modelFamily": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
     "speaker": "Serena",
     "language": "Chinese",
@@ -36,10 +36,32 @@
     "preferredChars": 16
   },
   "separateAvatar": true,
-  "defaultExportMode": "knowledge",
+  "defaultExportMode": "composite",
   "videoUnit": "knowledge-point",
   "definitionPolicy": "first-formal-explanation-once-per-concept",
-  "avatarPolicy": "导入授权人物素材后在旁区同步 不烘焙进知识画面",
+  "avatarPolicy": "内置曦曦透明动作与五种嘴型 近似卡通口型随当前真实配音刷新",
   "maxVideoSeconds": 300,
-  "usage": "沐曦课程历史测试配置 显式指定时使用 不代表通用默认 不含角色或品牌原始素材"
+  "usage": "默认配置 用户未指定替换时直接使用内置曦曦 Serena与紫色模板",
+  "defaultAssets": "assets/defaults/manifest.json",
+  "character": {
+    "name": "曦曦"
+  },
+  "deliveryPolicy": {
+    "unit": "knowledge-point",
+    "maxSecondsIncludingBookends": 300,
+    "primary": "per-point-composite",
+    "components": [
+      "opening",
+      "knowledge-animation",
+      "configured-dynamic-avatar",
+      "narration",
+      "short-captions",
+      "configured-background",
+      "recap",
+      "ending"
+    ],
+    "backgroundFallback": "neutral-solid-color",
+    "privateAssetsBundled": false,
+    "note": "制作验收合同 非自动启用开关 characterEnabled与allowComposite只表示素材和合成实现是否就绪"
+  }
 }

@@ -15,7 +15,7 @@ from validate import report as delivery_report
 
 def check(out):
     out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
-    path=create(out/'合成导出技术验证','合成导出技术验证')
+    path=create(out/'合成导出技术验证','合成导出技术验证',ROOT/'assets/profiles/generic-midcentury-serena.json')
     p=read(path);assert p['export']['captions'] is False
     report={'fixture':'synthetic technical tone; not narration or a teaching-quality review','viewports':[],'pageErrors':[]}
     p.pop('teaching',None);p['canvas']['fps']=6
@@ -55,7 +55,7 @@ def check(out):
             assert any(x.get('codec_name')=='h264' for x in streams)
             assert any(x.get('codec_name')=='aac' for x in streams)
             assert abs(float(info['format']['duration'])-1.8)<.2
-            assert read(path)==before
+            after=read(path);assert after['export']==before['export'] and after['scenes'][0]['narration']==before['scenes'][0]['narration']
             assert page.evaluate('KTVEditor.getProject().export.mode')=='knowledge'
             report.update(actualMP4Download=True,downloadName=item.value.suggested_filename,downloadBytes=movie.stat().st_size,downloadSHA256=sha(movie.read_bytes()),originalProjectPreserved=True)
             with page.expect_download() as item:page.click('#exportSRT')

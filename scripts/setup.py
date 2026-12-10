@@ -136,6 +136,9 @@ def execute(args):
             device='cuda:0' if hardware['cuda'] else 'cpu';dtype='float16' if hardware['cuda'] else 'float32'
             if device=='cpu':print('当前使用CPU生成Serena，可能较慢；可用 --voice none 导入现成配音，或复用已配置CUDA的环境。',flush=True)
         cfg={**old,'python':str(py),'ffmpeg':probes['ffmpeg'],'ffprobe':probes['ffprobe'],'chromium':str(chromium),'modelPath':str(model),'voiceBackend':backend if backend!='none' else select_backend('auto'),'voiceEnabled':backend!='none','device':device,'dtype':dtype,'modelSource':model_source,'setupVersion':'1.1.0'}
+        if backend!='none':
+            from setup_alignment import prepare
+            cfg=prepare(cfg,home)
         candidate=home/('settings-candidate-'+uuid.uuid4().hex+'.json');write(candidate,cfg);verify_env={'KTV_SETTINGS':str(candidate),'KTV_ACTIVE_PYTHON':str(py)}
         doctor_file=home/'doctor-last.json';run([py,SKILL/'scripts/doctor.py','--verify-browser','--check','--out',doctor_file],verify_env)
         smoke_result=None

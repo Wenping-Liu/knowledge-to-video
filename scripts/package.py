@@ -1,12 +1,12 @@
 """Build current self-contained HTML and managed delivery, without deleting old or unique files."""
 import argparse,base64,copy,json,os,shutil,subprocess,sys
 from pathlib import Path
-from lib.project_data import read,write,pack,materialize,validate,bytes_for,fingerprint,sha,tool,inside,render_fingerprint,content_fingerprint
+from lib.project_data import read,write,pack,materialize,validate,bytes_for,fingerprint,sha,tool,inside,render_fingerprint,content_fingerprint,compact_embedded
 from lib.timeline import srt,slug
 SKILL=Path(__file__).resolve().parents[1]
 
 def build_html(path):
-    path=Path(path).resolve();root=path.parent;p=read(path);code=root/'动画代码';q=pack(p,root)
+    path=Path(path).resolve();root=path.parent;p=read(path);code=root/'动画代码';q=compact_embedded(pack(p,root))
     shell=(code/'index.html').read_text(encoding='utf-8')
     for key,value in [('EDITOR_CSS',(code/'editor.css').read_text(encoding='utf-8')),('PROJECT_JSON',json.dumps(q,ensure_ascii=False).replace('<','\\u003c')),('RENDERER_JS',(code/'renderer.js').read_text(encoding='utf-8')),('EDITOR_JS',(code/'editor.js').read_text(encoding='utf-8'))]:shell=shell.replace('/* '+key+' */',value)
     out=root/'编辑器.html';out.write_text(shell,encoding='utf-8');return out
@@ -30,11 +30,16 @@ def package(path,video=None,preview720=False):
     for i,s in enumerate(p['scenes']):
         target=dest/f'分镜配音/{i+1:03}-{slug(s["title"])}.wav';data=bytes_for(root,s['audio']['src'])
         import tempfile
-        with tempfile.NamedTemporaryFile(suffix='.audio') as f:
-            f.write(data);f.flush();subprocess.run([ff,'-v','error','-nostdin','-y','-i',f.name,'-ar','24000','-ac','1','-c:a','pcm_s16le',str(target)],check=True)
+        with tempfile.TemporaryDirectory(prefix='ktv-package-') as td:
+            source=Path(td)/'source.audio';source.write_bytes(data);subprocess.run([ff,'-v','error','-nostdin','-y','-i',str(source),'-ar','24000','-ac','1','-c:a','pcm_s16le',str(target)],check=True)
         spoken.append(f'{i+1:03} | {s["id"]} | {s["title"]}\n{s["narration"]}\n')
     (dest/'分镜旁白.txt').write_text('\n'.join(spoken),encoding='utf-8');(dest/'字幕.srt').write_text(srt(p),encoding='utf-8-sig')
     (dest/'分镜画面参考/说明.txt').write_text('这里是按镜头顺序编号的静态画面参考，不是动画视频本身。PNG供查看，SVG保留分组矢量图形和文字；导入的位图仍为位图。实际动画与语音锚点见成片及可编辑工程。\n',encoding='utf-8')
+    if p.get('assembly'):
+        from lib.timeline import cues,stamp
+        offset=p['assembly'].get('openingSeconds',0)
+        subtitle='\n\n'.join(f'{i}\n{stamp(a+offset)} --> {stamp(b+offset)}\n{text}' for i,(a,b,text) in enumerate(cues(p),1))+'\n'
+        (out/(slug(p['title'])+'-合成字幕.srt')).write_text(subtitle,encoding='utf-8-sig')
     composite=p.get('export',{}).get('mode')=='composite'
     main=out/(slug(p['title'])+('-合成版.mp4' if composite else '.mp4'));record=out/('资料与来源/合成渲染记录.json' if composite else '资料与来源/渲染记录.json');video_ready=False
     if video:

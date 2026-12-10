@@ -1,123 +1,43 @@
 {
-  "skill": "knowledge-to-video",
-  "version": "1.9.1",
-  "date": "2026-12-09",
-  "platformTested": "macOS Apple Silicon",
-  "currentEvidence": "tests/evidence/v1.9.1-presentation.json",
-  "summary": {
+  "version": "2.0.0",
+  "status": "local-verified",
+  "date": "2026-12-10",
+  "defaultAssets": "曦曦42动作帧 五种嘴型 紫色片头正文片尾 共50文件",
+  "checks": {
+    "topic": "缓存的作用",
     "status": "pass",
-    "skillFormat": "pass",
-    "unitTests": {
-      "passed": 75,
-      "failed": 0
-    },
-    "browserAndVideoRegression": {
-      "passed": 44,
-      "failed": 0,
-      "audio": "explicit synthetic technical tones; not new classroom narration"
-    },
-    "genericPageAndActorRouting": {
-      "pageErrors": [],
-      "genericPrompt": true,
-      "briefDownload": true,
-      "briefRestore": true,
-      "voiceChoices": true,
-      "promptDownload": true,
-      "video": {
-        "width": 1280,
-        "height": 720,
-        "duration": 136.566667
-      },
-      "mobileNoHorizontalOverflow": true,
-      "independentActorPixels": {
-        "knowledge": [
-          244,
-          234,
-          213,
-          255
-        ],
-        "avatar": [
-          255,
-          100,
-          50,
-          255
-        ],
-        "composite": [
-          255,
-          100,
-          50,
-          255
-        ]
-      }
-    },
-    "exportContract": {
-      "fixture": "synthetic technical tone; not narration or a teaching-quality review",
-      "viewports": [
-        {
-          "width": 1440,
-          "height": 900,
-          "firstScreen": true,
-          "uncovered": true,
-          "outsideAside": true,
-          "scrollY": 0
-        },
-        {
-          "width": 1024,
-          "height": 768,
-          "firstScreen": true,
-          "uncovered": true,
-          "outsideAside": true,
-          "scrollY": 0
-        },
-        {
-          "width": 390,
-          "height": 844,
-          "firstScreen": true,
-          "uncovered": true,
-          "outsideAside": true,
-          "scrollY": 0
-        }
-      ],
-      "pageErrors": [],
-      "unconfiguredCompositeExplainsMissingSetup": true,
-      "actualMP4Download": true,
-      "downloadName": "合成导出技术验证-合成版.mp4",
-      "downloadBytes": 42364,
-      "downloadSHA256": "6278dca268c7ce97a00b4fc0195699ef75373517ad5e173777161b92de76e7d2",
-      "originalProjectPreserved": true,
-      "separateShortSRTDownload": true,
-      "currentModeCompositeAlsoPackagesAndValidates": true,
-      "staleNarrationBlocksOldExport": true,
-      "offlineSaveExplainsLocalRenderingRequirement": true,
-      "downloadsRequireSessionToken": true,
-      "status": "pass",
-      "buttonLabel": "导出当前知识点视频 MP4"
-    },
-    "documentation": {
-      "localLinksChecked": 85,
-      "brokenLinks": []
-    },
-    "retiredVisualAssetsPreservedByteForByte": 23,
-    "gitWhitespaceCheck": "pass"
+    "realSerena": true,
+    "assets": "bundled XiXi 42 frames and five mouths purple templates",
+    "oldCourseNarrationUsed": false,
+    "oldCachedVideoUsed": false,
+    "allScenesAligned": true,
+    "mouthsMatchCurrentAudio": true,
+    "independentCharacterTrack": true,
+    "compositeWithBookends": true,
+    "seekSafe": true,
+    "saveHTMLReopened": true,
+    "videoSeconds": 20.13,
+    "bodySeconds": 18.91,
+    "bookendSeconds": 1.2,
+    "screenshots": [
+      "docs/readme/default-composite.png"
+    ],
+    "visualReview": "双栏和放大布局截图已查看 无明显遮挡",
+    "subjectiveListening": "未独立完整试听 不声称听感验收",
+    "platform": "Apple Silicon Mac; Windows actual hardware not tested",
+    "currentDefaultCompositeButtonDownload": true,
+    "currentDefaultGraphicSaveReopen": true,
+    "compactSaveRequestBytes": 19285072,
+    "compactHTMLBytes": 19639937,
+    "actualDownloadedMP4Bytes": 1245825,
+    "technicalVisualReview": "opened dual/focus screenshots; avatar separated text visible purple full frame",
+    "version": "2.0.0",
+    "unitTests": 79,
+    "browserVideoRegressionChecks": 44,
+    "defaultAssetsFiles": 50,
+    "source": "维护者指定沿用已交付课程素材 不携带旧教材和录音",
+    "windows": "新代码未在Windows实机端到端运行"
   },
-  "productionCase": "沐曦第五课知识点3 完整合成使用本地成片核查 公开仅纯知识轨",
-  "limits": [
-    "No new full human listening or classroom-effect claim",
-    "Generic scaffold needs authored animation, mouth assets and composition; no automatic arbitrary-avatar generator",
-    "Private brand source assets excluded; historical reference images are not default assets"
-  ],
-  "previousEvidencePreserved": [
-    "tests/evidence/v1.8-production-contract.json",
-    "tests/evidence/v1.3-mvp-checks.json",
-    "tests/evidence/v1.1-checks.json"
-  ],
-  "productionEvidence": "tests/evidence/v1.9-generic-skill.json",
-  "summaryEvidenceVersion": "1.9.0",
-  "presentationUpdate": {
-    "status": "pass",
-    "originalCoverRestored": true,
-    "sixStepTutorial": true,
-    "desktopAndMobilePreview": "pass",
-    "scope": "presentation and documentation only"
-  }
+  "voiceWeights": "外置本机缓存 不随仓库发布",
+  "quickstartGuide": "已将提供的Word指南整理并直接写入根目录README正文，与2.0默认素材同步"
 }

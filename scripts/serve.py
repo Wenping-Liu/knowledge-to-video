@@ -8,6 +8,7 @@ from render import render
 from lib.media_paths import ingest
 from lib.project_data import settings,bytes_for
 from align import align_audio
+from lib.project_data import expand_embedded
 
 MAX_BODY=120*1024*1024
 
@@ -65,7 +66,9 @@ def make_server(project,port=0):
             try:
                 length=int(self.headers.get('Content-Length','0'))
                 if not 0<length<=MAX_BODY:raise ValueError('请求大小超出限制，请压缩素材或使用CLI导入')
-                data=json.loads(self.rfile.read(length));action=self.path.removeprefix('/api/')
+                data=json.loads(self.rfile.read(length));
+                if isinstance(data.get('project'),dict) and 'embeddedAssets' in data['project']:data['project']=expand_embedded(data['project'])
+                action=self.path.removeprefix('/api/')
                 if action=='save':
                     if not mutex.acquire(False):self.send({'error':'正在处理任务，请完成后保存'},409);return
                     try:commit(data['project']);self.send({'path':str(project)})
@@ -92,6 +95,7 @@ def make_server(project,port=0):
                         else:
                             integrated=bool(data.get('integrated'));temp_project=None
                             if integrated:
+                                saved=copy.deepcopy(data['project']);saved['export']=read(project).get('export',{});commit(saved,True)
                                 snapshot=materialize(data['project'],root);snapshot['export']={**snapshot.get('export',{}),'mode':'composite','captions':True}
                                 errors=validate(snapshot,root,True)
                                 if errors:raise ValueError('; '.join(errors))

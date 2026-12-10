@@ -14,17 +14,18 @@ def render(path,out=None,height=None,fps=None,progress=lambda m:print(m,flush=Tr
         teaching=inspect(p,root,'timing')
         if teaching['errors']:raise ValueError('教学计时检查未通过：\n'+'\n'.join(teaching['errors']))
     alpha=p.get('export',{}).get('mode')=='avatar'
+    integrated=p.get('export',{}).get('mode')=='composite' and bool(p.get('assembly'));offset=float(p.get('assembly',{}).get('openingSeconds',0)) if integrated else 0;ending=float(p.get('assembly',{}).get('closingSeconds',0)) if integrated else 0
     destination=Path(out).resolve() if out else root.parent/(slug(p['title'])+('-人物透明.webm' if alpha else '-合成版.mp4' if p.get('export',{}).get('mode')=='composite' else '.mp4'));
     if alpha and destination.suffix.lower()!='.webm':raise ValueError('透明口型轨请使用.webm扩展名')
     destination.parent.mkdir(parents=True,exist_ok=True)
     from playwright.sync_api import sync_playwright
     q=pack(p,root);render_canvas=p.get('avatarCanvas',p['canvas']) if alpha else p['canvas'];width=render_canvas['width'];native_height=render_canvas['height'];height=height or native_height;output_width=round(width*height/native_height/2)*2
-    fps=fps or p['canvas']['fps'];duration=sum(s['duration'] for s in p['scenes']);nframes=math.ceil(duration*fps);duration=nframes/fps
+    fps=fps or p['canvas']['fps'];duration=sum(s['duration'] for s in p['scenes'])+offset+ending;nframes=math.ceil(duration*fps);duration=nframes/fps
     refs=root.parent/'剪映素材/分镜画面参考';refs.mkdir(parents=True,exist_ok=True)
     ff=tool('ffmpeg',root);renderer=(root/'动画代码/renderer.js').read_text(encoding='utf-8')
     report={};encoder=None
     with tempfile.TemporaryDirectory(prefix='ktv-render-') as td:
-        td=Path(td);html='<!doctype html><meta charset="utf-8"><canvas id="c"></canvas><script>'+renderer+'\nconst P='+json.dumps(q,ensure_ascii=False).replace('<','\\u003c')+';KTVRenderer.preload(P).then(()=>window.ready=true);window.draw=t=>{KTVRenderer.render(document.getElementById("c"),P,t);return document.getElementById("c").toDataURL("image/png").split(",")[1]};</script>'
+        td=Path(td);html='<!doctype html><meta charset="utf-8"><canvas id="c"></canvas><script>'+renderer+'\nconst P='+json.dumps(q,ensure_ascii=False).replace('<','\\u003c')+';KTVRenderer.preload(P).then(()=>window.ready=true);window.draw=t=>{(KTVRenderer.renderOutput||KTVRenderer.render)(document.getElementById("c"),P,t);return document.getElementById("c").toDataURL("image/png").split(",")[1]};</script>'
         (td/'render.html').write_text(html,encoding='utf-8')
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self,*a):pass
@@ -40,8 +41,8 @@ def render(path,out=None,height=None,fps=None,progress=lambda m:print(m,flush=Tr
                         encoded=page.evaluate('t=>window.draw(t)',i/fps);encoder.stdin.write(base64.b64decode(encoded))
                         if i%max(1,int(fps*3))==0:progress(f'画面 {i}/{nframes} 帧')
                     for j,s,start in timeline(p):
-                        image=page.evaluate('t=>window.draw(t)',start+min(s['duration']/2,s['leadIn']+1));(refs/f'{j+1:03}-{slug(s["title"])}.png').write_bytes(base64.b64decode(image))
-                        svg=page.evaluate('t=>KTVRenderer.toSVG(P,t)',start+min(s['duration']/2,s['leadIn']+1));(refs/f'{j+1:03}-{slug(s["title"])}.svg').write_text(svg,encoding='utf-8')
+                        image=page.evaluate('t=>window.draw(t)',offset+start+min(s['duration']/2,s['leadIn']+1));(refs/f'{j+1:03}-{slug(s["title"])}.png').write_bytes(base64.b64decode(image))
+                        svg=page.evaluate('t=>KTVRenderer.toSVG(P,t)',offset+start+min(s['duration']/2,s['leadIn']+1));(refs/f'{j+1:03}-{slug(s["title"])}.svg').write_text(svg,encoding='utf-8')
                     browser.close()
                     if page_errors:raise RuntimeError('页面错误：'+';'.join(page_errors))
                 encoder.stdin.close()
@@ -57,7 +58,7 @@ def render(path,out=None,height=None,fps=None,progress=lambda m:print(m,flush=Tr
             if os.sys.byteorder!='little':samples.byteswap()
             expected=round(s['audio']['duration']*sr)
             if abs(len(samples)-expected)>sr*.1:raise ValueError('实际音频时长与工程不一致：'+s['id'])
-            begin=round((start+s['leadIn'])*sr);count=min(len(samples),expected,len(mix)-begin);mix[begin:begin+count]=samples[:count]
+            begin=round((offset+start+s['leadIn'])*sr);count=min(len(samples),expected,len(mix)-begin);mix[begin:begin+count]=samples[:count]
         wav=td/'narration.wav'
         with wave.open(str(wav),'wb') as w:
             w.setparams((1,2,sr,0,'NONE','not compressed'))

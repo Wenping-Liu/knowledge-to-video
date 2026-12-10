@@ -1,34 +1,43 @@
-"""Keep institution-specific identities out of new projects; imported avatars stay separate."""
-import json,sys,tempfile,unittest
+"""Default production assets are portable; neutral opt-out and avatar replacement remain explicit."""
+import hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from project import create
 from avatar import attach
-from lib.project_data import read,write
-class GenericDefaults(unittest.TestCase):
- def test_new_project_has_no_fixed_course_identity(self):
+from lib.project_data import read,write,validate,bytes_for
+from storyboard import apply
+class DefaultAssets(unittest.TestCase):
+ def test_new_topic_has_assets_and_no_old_speech(self):
   with tempfile.TemporaryDirectory() as d:
-   p=read(create(Path(d)/'lesson','通用物理课'))
-   text=json.dumps(p,ensure_ascii=False)
-   for term in ['曦曦','沐曦','METAX']:
-    self.assertNotIn(term,text)
-   self.assertEqual(p['voice']['speaker'],'Serena')
-   self.assertEqual(p['profile']['deliveryPolicy']['primary'],'per-point-composite')
-   self.assertFalse(p['export']['allowComposite'])
-   self.assertFalse(p['profile']['characterEnabled'])
-   self.assertFalse(p['export']['captions'])
- def test_authorized_avatar_name_and_independent_routing(self):
+   path=create(Path(d)/'lesson','缓存的作用');p=read(path)
+   self.assertEqual(p['voice']['speaker'],'Serena');self.assertTrue(p['export']['allowComposite']);self.assertEqual(p['export']['mode'],'composite');self.assertTrue(p['profile']['characterEnabled'])
+   self.assertEqual(p['assembly']['title'],'缓存的作用');self.assertEqual(read(path.parent/'runtime.settings.json'),{})
+   for scene in p['scenes']:
+    self.assertIsNone(scene['audio']);roles={l.get('exportRole') for l in scene['layers']};self.assertTrue({'actor','mouth','background-opening','background','background-closing'}<=roles)
+    actor=next(l for l in scene['layers'] if l.get('exportRole')=='actor');self.assertGreater(len(actor['frames']),20)
+    self.assertEqual(len([l for l in scene['layers'] if l.get('exportRole')=='mouth']),5)
+   manifest=read(ROOT/'assets/defaults/manifest.json')
+   for f in manifest['files']:self.assertEqual(hashlib.sha256((path.parent/'图片/默认'/f['path']).read_bytes()).hexdigest(),f['sha256'])
+   self.assertFalse(validate(p,path.parent,False))
+ def test_explicit_neutral_profile_does_not_attach_brand(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=read(create(Path(d)/'lesson','电流',ROOT/'assets/profiles/generic-midcentury-serena.json'))
+   self.assertNotIn('assembly',p);self.assertFalse(p['export']['allowComposite']);self.assertFalse(any(l.get('exportRole')=='actor' for s in p['scenes'] for l in s['layers']))
+ def test_new_story_replaces_content_but_keeps_independent_tracks(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);path=create(root/'lesson','缓存');story=root/'story.json'
+   scenes=[{'id':str(i),'title':'新知识','narration':'缓存保存结果。','layers':[{'id':'label','type':'text','text':'新标签'}],'beats':[{'id':'b','speech':'缓存保存结果。','layerIds':['label']}]} for i in range(3)]
+   write(story,{'scenes':scenes});apply(path,story);p=read(path)
+   self.assertEqual([x['sceneId'] for x in p['assembly']['camera']['cuts']],['1','2'])
+   for s in p['scenes']:self.assertEqual(s['narration'],'缓存保存结果。');self.assertTrue(any(l.get('exportRole')=='actor' for l in s['layers']))
+ def test_replacement_drops_old_actor_and_old_mouth(self):
   import struct,zlib
   with tempfile.TemporaryDirectory() as d:
-   root=Path(d);path=create(root/'lesson','通用物理课');p=read(path);p['separateAvatar']=False;write(path,p)
-   image=root/'avatar.png'
+   root=Path(d);path=create(root/'lesson','缓存');image=root/'avatar.png'
    def chunk(t,d):return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d))
    image.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',1,1,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(b'\0\xff\x64\x32\xff'))+chunk(b'IEND',b''))
-   attach(path,image,name='小知')
-   p=read(path);self.assertEqual(p['profile']['character']['name'],'小知')
-   self.assertFalse(p['profile']['character']['lipSync'])
-   self.assertTrue(p['separateAvatar'])
-   actor=p['scenes'][0]['layers'][-1]
-   self.assertEqual(actor['exportRole'],'actor')
-   self.assertNotEqual(actor['src'],str(image))
+   attach(path,image,name='小知');p=read(path)
+   self.assertEqual(p['profile']['character']['name'],'小知')
+   self.assertEqual(len([l for l in p['scenes'][0]['layers'] if l.get('exportRole')=='actor']),1)
+   self.assertFalse(any(l.get('exportRole')=='mouth' for l in p['scenes'][0]['layers']))
 if __name__=='__main__':unittest.main()

@@ -1,4 +1,4 @@
-knowledge-to-video 1.9.1 — 使用与验证
+knowledge-to-video 2.0.0 — 使用与验证
 
 一、这是什么
 这是提供给AI编码助手使用的知识点讲解视频Skill，包含教学流程、资源规范、工程模板和工具脚本。它指导助手依据实际教材创作讲稿与动画；初始化生成的是待制作工程，不是自动完成的教材课程。
@@ -11,7 +11,7 @@ requirements/：渲染、Apple Silicon MLX和其他平台PyTorch依赖分开管�
 scripts/：setup首次安装、smoke_test真实出片验证、doctor环境检测、project新建/迁移/导入、voice配音、render渲染、package整理、validate核验、serve本地服务，共享逻辑在lib。
 quality.py：讲稿计划、节拍、计时与教学动作结构检查；人工复核仍单独记录。
 align.py：可选本地强制对齐；生成与当前音频绑定的SRT及动画锚点。
-assets/：离线编辑器、工程Schema、通用Mid-century Cartoon与Serena配置、说明与跨平台启动模板。
+assets/：内置曦曦动作与五种嘴型、紫色模板、跟踪坐标、合成器、离线编辑器、工程Schema及跨平台启动模板。
 tests/：可重复运行的功能检查与触发场景评测集。
 
 三、怎样调用
@@ -32,7 +32,7 @@ python3 scripts/doctor.py --check
 2. 新建独立视频目录（目标须不存在）：
 python3 scripts/project.py init --out ../我的视频/01-电流 --title 电流怎样形成
 3. 编辑生成的工程数据、讲稿、图层与关键帧，核对教材依据；编辑器可直接离线打开。
-4. 新工程自动继承安装器保存的本机配置，日常命令自动选择已配置的Python。需要项目专属设置时编辑“可编辑工程/runtime.settings.json”。KTV_MODEL、KTV_CHROMIUM等变量可覆盖。
+4. 默认加载内置人物与模板；未要求更换时不要再次询问上传素材。新工程自动读取安装器保存的本机共享配置，日常命令自动选择已配置的Python。需要项目专属设置时编辑“可编辑工程/runtime.settings.json”。KTV_MODEL、KTV_CHROMIUM等变量可覆盖。
 5. 配音：
 python3 scripts/voice.py --project ../我的视频/01-电流/可编辑工程/工程数据.json
 只生成某镜加--scene s01；导入音频另加--import-audio 音频.wav。

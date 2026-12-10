@@ -10,11 +10,23 @@ def align_audio(raw,text,duration,root,model_path):
     if not (model_path/'config.json').is_file():raise RuntimeError('请配置本地Qwen3-ForcedAligner模型；未自动下载或上传音频')
     os.environ['HF_HUB_OFFLINE']='1';os.environ['TRANSFORMERS_OFFLINE']='1'
     import numpy as np
-    from mlx_audio.stt import load
-    key=str(model_path.resolve())
-    if key not in _ENGINES:_ENGINES[key]=load(key)
-    pcm=subprocess.check_output([tool('ffmpeg',root),'-v','error','-nostdin','-i','pipe:0','-ar','16000','-ac','1','-f','f32le','-'],input=raw)
-    words=copy.deepcopy(_ENGINES[key].generate(audio=np.frombuffer(pcm,dtype='<f4').copy(),text=text,language='Chinese').segments)
+    from lib.project_data import settings
+    cfg=settings(root)
+    if cfg.get('voiceBackend')=='qwen':
+        import tempfile,sys
+        py=cfg.get('alignmentPython')
+        if not py or not Path(py).is_file():raise RuntimeError('缺少跨平台对齐环境 请从交付材料的启动入口准备环境')
+        with tempfile.TemporaryDirectory(prefix='ktv-align-') as td:
+            td=Path(td);audio=td/'audio.wav';transcript=td/'text.txt';out=td/'words.json'
+            audio.write_bytes(raw);transcript.write_text(text,encoding='utf-8')
+            subprocess.run([py,str(Path(__file__).with_name('torch_align.py')),str(model_path),str(audio),str(transcript),str(out)],check=True)
+            words=json.loads(out.read_text(encoding='utf-8'))
+    else:
+        from mlx_audio.stt import load
+        key=str(model_path.resolve())
+        if key not in _ENGINES:_ENGINES[key]=load(key)
+        pcm=subprocess.check_output([tool('ffmpeg',root),'-v','error','-nostdin','-i','pipe:0','-ar','16000','-ac','1','-f','f32le','-'],input=raw)
+        words=copy.deepcopy(_ENGINES[key].generate(audio=np.frombuffer(pcm,dtype='<f4').copy(),text=text,language='Chinese').segments)
     pointer=0;previous=0
     for word in words:
         token=clean(word['text']);start=pointer

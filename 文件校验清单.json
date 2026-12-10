@@ -1,4 +1,5 @@
 {
+  "version": "2.0.0",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.md",
@@ -22,19 +23,227 @@
     },
     {
       "path": "NOTICE.md",
-      "sha256": "168bc580a70181a464358df07ba859333b26ef32a2381c49f2e3b5a86040fa40"
+      "sha256": "acaf49a5450b09290a04f6002884a6934ae4192c3282efcf7af28819ff120cc5"
     },
     {
       "path": "README.md",
-      "sha256": "34aafae3f6ad5c3ef236d35c2c5851330e6ae33f59ff63a5f2dd63c8e0b2c398"
+      "sha256": "2a4b0a2ec210238b27013bd506f08089961df90af5f5bfb5f22ad480d6129fc1"
     },
     {
       "path": "SKILL.md",
-      "sha256": "bbdab433910481a6cd84767c50c491f8f81a50d221b9b5ee07d40e8fe683c15a"
+      "sha256": "057dc94a6620ee6319390d13b32b7a6579b4276ffe271fe30c8aedd4cd7bfd7a"
     },
     {
       "path": "agents/openai.yaml",
-      "sha256": "1df282ef36b1312b3353082e25222be54b84d7542a9fdc31e295e986c96b4d7d"
+      "sha256": "a268377c0bca34f537372c408e17cb3dcf2407d516f7d7d54f07578fd6c04cb4"
+    },
+    {
+      "path": "assets/defaults/NOTICE.md",
+      "sha256": "fa532e819c3b5351749e3b7f919d0df3d1ca3481cb43a7d0d5f838be5a79268f"
+    },
+    {
+      "path": "assets/defaults/backgrounds/品牌-body.png",
+      "sha256": "74661f1f009cce6d69a9aaa4fab84eed246a2e95ba65cb1ab4e5bba0de34da98"
+    },
+    {
+      "path": "assets/defaults/backgrounds/品牌-closing.png",
+      "sha256": "de6f0f9d6354189caae17cda75026f9c900d881289381eae7c2ed08c649b6a97"
+    },
+    {
+      "path": "assets/defaults/backgrounds/品牌-opening.png",
+      "sha256": "ddf5980c49c2905f3c8ec00f1b03028fb5fa91c58d29e310e4255c004dee1fb6"
+    },
+    {
+      "path": "assets/defaults/manifest.json",
+      "sha256": "0094cdfcdb95aec91f9862ea388467f06dac18804b1026f3d5a734dcd39167b9"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-000.webp",
+      "sha256": "aab3ec7a54b20808dea3a20779d70889e59a450056fe3ce7b7ff695e827662d2"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-004.webp",
+      "sha256": "a0f62193afe9bb480551ebec4045990a49c6d13b64adb6e0fdb9f77a61211772"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-008.webp",
+      "sha256": "b0499670751bdb49cec8ed091c40833eb93f311e6b74c60ea322bef3ea95d2d5"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-012.webp",
+      "sha256": "1d88be9e66d32b902245e52b2ebb41013834ac9a3019ea3b258a16fbd4c07710"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-016.webp",
+      "sha256": "1b402239089d3ee21e249af025372106d48ecc775b424009006c3c4dd660f82c"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-020.webp",
+      "sha256": "3ed5309ac5b9edef1a4c7949d9bb6264928a8851a943b09782d75749231aabbb"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-024.webp",
+      "sha256": "99ee496120ddb3376b546fa201cdfb9e22b2b0ad07158d62eb0274f9db0ca59d"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-028.webp",
+      "sha256": "96d570b94181050af158dcfa8d8389bce6aa63a468f14afab20120a4d87b1599"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-032.webp",
+      "sha256": "d96d8a63f2f6275ec8e984b5c5e4ac5ab86bb0089abab75369feddf56e1f35c1"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-036.webp",
+      "sha256": "55f8317e2c23a170b39105c99da64fd1b64ca7dc37dc0b0e91d063d0c33b3eef"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-040.webp",
+      "sha256": "ce2aa1f40aca8f9fec3e686a3f26b682ccc6d9aeedadee306e72c200e4f60ed1"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-044.webp",
+      "sha256": "686c012439ae8893cccdcfceb7a3b0ab5345804bba45b0e3e58b4c3626bc5943"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-048.webp",
+      "sha256": "cbd949e95d05b9edb05136553177408741311e55a405fa4957d25d99bc58eea2"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-052.webp",
+      "sha256": "176254221c73672612c3ea705c335a366abdebfd615642653adb1e158b71f867"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-056.webp",
+      "sha256": "42775fdc013cff482da3961e2400659613483d9a774f82264d6fee5d36fc0135"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-060.webp",
+      "sha256": "3dffae84b71af8700ec514152f1d492cea225acb4cbb592f1bf5e6ebb5eeaeac"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-064.webp",
+      "sha256": "a2bd074f09bde727ace63e191f2bb8291693d0bbfcdeaaca0684abf0a74e5a4f"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-068.webp",
+      "sha256": "74d8ba25bb064c35b40e7d1623afbc6722d46cc3345da6833c4e68152cc5a48f"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-072.webp",
+      "sha256": "80f1e76797df4b69196cd2798108e819c160e27c137dc3d08bfc21fbdd750dc4"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-076.webp",
+      "sha256": "969c385a4b6415cb19e5aa761e60c6b9783710ff9cee74b4ee738cc3ecb56110"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-080.webp",
+      "sha256": "dc4d366636c998ea999ba0dd490e3e121598d34f63a45788a10c8b897e81e31f"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-084.webp",
+      "sha256": "7cb830e242dfdbc435be10564cc9c6a1b4aec0ce17527ba9cf0bb0e997e51d16"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-088.webp",
+      "sha256": "3f378f60c084ab255dea4b56293f70276a05faa3d82e9677f788d45a9f939dda"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-092.webp",
+      "sha256": "6e3a33dd773af34e633d2110334009c013470d30e72afc9ed88ecfbe5ac88593"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-096.webp",
+      "sha256": "231df4644f9b917f3ba61ab62bc7dd564f7d5c6754342d0e5cea9da664e19406"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-100.webp",
+      "sha256": "aab3ec7a54b20808dea3a20779d70889e59a450056fe3ce7b7ff695e827662d2"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-104.webp",
+      "sha256": "82236897765745b60b0250a265f2f348a84c30e29c9cbef4f53b261e3a9571af"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-108.webp",
+      "sha256": "466654dd9fa3a329619ebb446b281006007e06d7e82e5c6850d87a47c77c29ed"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-112.webp",
+      "sha256": "365e0fabe6151e8afd7eb04088fb57dcc5006edf6e5c845ff468e3d020c619d2"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-116.webp",
+      "sha256": "365e0fabe6151e8afd7eb04088fb57dcc5006edf6e5c845ff468e3d020c619d2"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-120.webp",
+      "sha256": "cad4cc23cfb8e3555501960d0d027a2936667e437a042f8f6a8275250384888c"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-124.webp",
+      "sha256": "cad4cc23cfb8e3555501960d0d027a2936667e437a042f8f6a8275250384888c"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-128.webp",
+      "sha256": "cad4cc23cfb8e3555501960d0d027a2936667e437a042f8f6a8275250384888c"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-132.webp",
+      "sha256": "cad4cc23cfb8e3555501960d0d027a2936667e437a042f8f6a8275250384888c"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-136.webp",
+      "sha256": "0ca121cbcad28f17b7a674b5837f205136a1a0dfecc17d9ae202337fae920409"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-140.webp",
+      "sha256": "9cc4082f88c72e87a83473fe57addfda90b99e14cea76efcaf9a5d9887ac97f7"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-144.webp",
+      "sha256": "9cc4082f88c72e87a83473fe57addfda90b99e14cea76efcaf9a5d9887ac97f7"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-148.webp",
+      "sha256": "466654dd9fa3a329619ebb446b281006007e06d7e82e5c6850d87a47c77c29ed"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-152.webp",
+      "sha256": "a72333f6fbc3b44adbe117e79adeb0a0e30d7f41d6434418a608c22c3a15d15a"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-156.webp",
+      "sha256": "64feb133089ca6b57da62e74188b3ef25f9d99ac7d886a2de696a051932a7460"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-160.webp",
+      "sha256": "64feb133089ca6b57da62e74188b3ef25f9d99ac7d886a2de696a051932a7460"
+    },
+    {
+      "path": "assets/defaults/xixi/frames/曦曦动作-164.webp",
+      "sha256": "873733945e9db9bab09c4363318abb2077b003c52a970022513c04e5bd41cc88"
+    },
+    {
+      "path": "assets/defaults/xixi/mouths/口型0.png",
+      "sha256": "310f738f7711d2b2b085dc095f529639a7bffd674507660d125009afb5543295"
+    },
+    {
+      "path": "assets/defaults/xixi/mouths/口型1.png",
+      "sha256": "c62c0a2feef3bec14b20e7d6d82b890f2e9556fb79f08b2ff8a3f05e62a1a7e5"
+    },
+    {
+      "path": "assets/defaults/xixi/mouths/口型2.png",
+      "sha256": "6da161836ff287ea40a35b9bab6075a453cb05ef04959d1e7b29afa84d5886f1"
+    },
+    {
+      "path": "assets/defaults/xixi/mouths/口型3.png",
+      "sha256": "9fb709e402ae806f41f6c9d0a11ebadef1327edc86604203a8a80c0e7dc8b2ce"
+    },
+    {
+      "path": "assets/defaults/xixi/mouths/口型4.png",
+      "sha256": "907f4f91c9932285b408460c29a5f63cf600ae869c1fa94956f3b83c40271eea"
     },
     {
       "path": "assets/delivery-templates/launchers/linux.sh.template",
@@ -53,12 +262,16 @@
       "sha256": "45a9f7d4e383d698cfeb7df49b805b913fc799c7b7352bae08a5657d65149cfd"
     },
     {
+      "path": "assets/editor-template/compositor.js",
+      "sha256": "45d42466728600af074c1bcbecb2456f5ebf9b05d3e0159a9f4bba7ef2977393"
+    },
+    {
       "path": "assets/editor-template/editor.css",
       "sha256": "26f42ebf5c4b742990b96951aabdff1b847373c17cc1841f9583280260c86779"
     },
     {
       "path": "assets/editor-template/editor.js",
-      "sha256": "8fa60ab6fd9329ff013d45a8f0a9eb9390c9aa69ec1a722a72189c4be63aef77"
+      "sha256": "d573e9b275fbbebab2029756488e8a58b7fc940e55cec8af5acfc244f7d89ba6"
     },
     {
       "path": "assets/editor-template/index.html",
@@ -82,7 +295,7 @@
     },
     {
       "path": "assets/profiles/generic-midcentury-serena.json",
-      "sha256": "a555d04406c5b766fbe2113a55bf5a5b42ceb2cae3a5fab12dd64edb01e8f0c7"
+      "sha256": "5c22890155859c0b064743f42fc4f1f467e47206311d90a0e1e502d3f1bda532"
     },
     {
       "path": "assets/profiles/xixi-comic-serena.json",
@@ -90,7 +303,7 @@
     },
     {
       "path": "assets/profiles/xixi-midcentury-serena.json",
-      "sha256": "561f919b6afa963e00334beac083909eed33adf67ca5d98b9ad668e35d76eb1b"
+      "sha256": "2afb9890d67a9c32f6ae942efb6320c61c7d5e14be499945f980d2e884d056b6"
     },
     {
       "path": "assets/provider-options.json",
@@ -329,6 +542,10 @@
       "sha256": "3a79e594872d93404146cba7b115326eb35ea9a09667b64644a4801cb12c7280"
     },
     {
+      "path": "docs/readme/default-composite.png",
+      "sha256": "0891d5b39b3dedd9b7ab5d1e75926ddb1955c5f8b65122b94e312b9790925c4b"
+    },
+    {
       "path": "docs/readme/editor.png",
       "sha256": "634aeb2e12238f4891d04fe96d1aa69aa6af34de4a7c4e974b7268a82b1beaac"
     },
@@ -358,7 +575,7 @@
     },
     {
       "path": "references/01-intake-and-scope.md",
-      "sha256": "c4f62e44b8403fc26b545565f14922de656dc2d42f01fe2f7c3c2d996c87e950"
+      "sha256": "82014b84c9d9b8190facb3aa74ba559828ff0ec24786ea65632a52c668b420a2"
     },
     {
       "path": "references/02-teaching-and-script.md",
@@ -382,7 +599,7 @@
     },
     {
       "path": "references/07-delivery-and-cleanup.md",
-      "sha256": "69c7b4908a15c2e4bdbca847dcac22e56c62a1fc5937894d94d716de500a44f1"
+      "sha256": "a0c74d7e6dc64f364077fc35a6abbea9d7c9362efdd234f37bd63ba9be475e87"
     },
     {
       "path": "references/08-teaching-contract.md",
@@ -390,11 +607,11 @@
     },
     {
       "path": "references/09-user-guide.md",
-      "sha256": "29ec59923ea4de562d654795748b1c5f66e86067db5f60b29ef8ab884c020422"
+      "sha256": "11b0ac1c9d40b780084997a33480ebe97c91b21eb82f0e3083bf28fd475e6b45"
     },
     {
       "path": "references/10-providers-and-avatar.md",
-      "sha256": "d970cee88705cf9f2321b61ab1da87dc57d3bf0af3f96c84baaf5a6e39178bc1"
+      "sha256": "7bd9551978afb353c6f4a2ef2d99683de7152055051de785209ba02329e31253"
     },
     {
       "path": "references/11-breeze-api.md",
@@ -402,7 +619,7 @@
     },
     {
       "path": "references/12-captions-and-compositing.md",
-      "sha256": "6d28ae5cb13bba93e5bafcba9463024dc178b8518cf4d8af9a0ccfe9f53698bc"
+      "sha256": "f96dc4d7867118b3b90b1d9ac39bfd6feb3f97ded704cf476c2abcf139a2f096"
     },
     {
       "path": "references/13-lemo-opuscar.md",
@@ -410,15 +627,15 @@
     },
     {
       "path": "references/14-production-standard.md",
-      "sha256": "89450bff6cb5b0d569e5dbce1eaefb3c6fd9dbb9e80069d4c4d310c520b18d76"
+      "sha256": "2ad2712d1003f8a235880c2277529fa25f248e84f0fc31595d6b082231b432d7"
     },
     {
       "path": "references/15-defaults-and-examples.md",
-      "sha256": "6b2c7ca86fa7ab4452ff1805e4e494af83d42bb63c7e3dbde9d55c67cfb093a7"
+      "sha256": "5d03e29458a32600e064a43a0153d70c148dd278c42fed1c7801aedf74c8fbbc"
     },
     {
       "path": "references/runtime.md",
-      "sha256": "6c322d493f476b31386a9e177984d0d1bc32ced06dc850c4136934429e84975c"
+      "sha256": "7f1f822c8b91d6ad8b2e39e4d97713e366de5fb06cce26f4a9e1ab53d34608de"
     },
     {
       "path": "requirements/render.txt",
@@ -434,11 +651,11 @@
     },
     {
       "path": "scripts/align.py",
-      "sha256": "4381813a8935c84501d060df1cd98d1186fd8ed97d47578f16120c1285d7e673"
+      "sha256": "7c0402492689a2fa330d235d04f47aa03b762bececb39b219fd9208d776a7f5a"
     },
     {
       "path": "scripts/avatar.py",
-      "sha256": "f6088b0cb5bc4817cfca4d3a90c24d98b03e08fe37e37422424599b16ee593c0"
+      "sha256": "de731d80145b9ea26b35f4005d221b280f5c48d91e013d7b86d1d6dd4c484cb3"
     },
     {
       "path": "scripts/breeze.py",
@@ -461,6 +678,10 @@
       "sha256": "729d28c355e42100d9ac3985b4f907b6deba2ef2501362094118917de2955ac3"
     },
     {
+      "path": "scripts/lib/default_assets.py",
+      "sha256": "46b64290c7bd74615e83755a4229186614679755a1e9985e0be01c7aee558238"
+    },
+    {
       "path": "scripts/lib/environment.py",
       "sha256": "63cc14c77b0155756b5f987246153fd95b31e5a541c0219c216671d5c47b88f4"
     },
@@ -474,7 +695,7 @@
     },
     {
       "path": "scripts/lib/project_data.py",
-      "sha256": "ccc0880f547bad4859f0e3b6b2bb65307fef0580b6973c7c5bbbf9fc3336b590"
+      "sha256": "9021b19e7b603030347c533a72def3a2d5fb00026f2883a56b2553cdf8f7bc23"
     },
     {
       "path": "scripts/lib/teaching_timing.py",
@@ -490,11 +711,15 @@
     },
     {
       "path": "scripts/package.py",
-      "sha256": "599f57e881e77e27559d5c2a50146055c34cb1de8d0afc1d50f820322649e718"
+      "sha256": "65d6f3551fa1a4a2d76440aedd55184f8720829c082f062046ddcd130e051774"
+    },
+    {
+      "path": "scripts/patch_aligner.py",
+      "sha256": "747a09658c69be2b179b04791ac7639deafd9791e56c0cb313dfea185d65b174"
     },
     {
       "path": "scripts/project.py",
-      "sha256": "357dd77a639948b2071d237fb486c5f68f729f003e180fa8d510d550721a3960"
+      "sha256": "c0e15d10c5a234108dc88aeeb0fc2c456e1b5c6b163934c954ff540258d93418"
     },
     {
       "path": "scripts/quality.py",
@@ -502,19 +727,31 @@
     },
     {
       "path": "scripts/render.py",
-      "sha256": "cc566346c330e30a6849e567ef8b9dafcfdb74f92bb1c535373fe70376f15e05"
+      "sha256": "422ad5ff21aa77459053ca53b21124819560674596cf962977cbf9d145eca3e8"
     },
     {
       "path": "scripts/serve.py",
-      "sha256": "b800a1f21b705773890f712eb034de716ab60ff5e0c4b1a7a30b37e7d563c430"
+      "sha256": "00443361a3ba7d3eb3e99c98bdc96ba9117d8110811e9c1ea35e267121efd14b"
     },
     {
       "path": "scripts/setup.py",
-      "sha256": "d6e01ec3c3ebd0862cf7bf0ff2de8e72b38c7bd59863c2d025be881f30a1c09d"
+      "sha256": "56534b03072af3e622d3471fd0de3985deb6e3ec28c5b146a933c597e458fbbb"
+    },
+    {
+      "path": "scripts/setup_alignment.py",
+      "sha256": "157e70eede6d85c9d58c6fe1bac0fa2b64c8dc4a5a3b61fadba800e26a937f66"
     },
     {
       "path": "scripts/smoke_test.py",
-      "sha256": "4d3f6a72a2d58c7f9d7e9f2a11eb7754c86d6ba3417b9006994f7ca4d9beb971"
+      "sha256": "048a1b4ef2d23a278568552968f89fa2576e07c41f743b0033e1da89251cc100"
+    },
+    {
+      "path": "scripts/storyboard.py",
+      "sha256": "b13c1cec9a3f1d2d95e5fc18bae0be2673cae1c956982ccfe17e5e2b5a690892"
+    },
+    {
+      "path": "scripts/torch_align.py",
+      "sha256": "786f87441c0ed1e42410f85005bc169fded8b95797bf52058a8b7b21318040c8"
     },
     {
       "path": "scripts/validate.py",
@@ -525,8 +762,12 @@
       "sha256": "d954c3efdc17f2948ee7826d1563cfb97e4e31637d2397ba48cf664c5ec0da10"
     },
     {
+      "path": "tests/check_default_production.py",
+      "sha256": "f5c550bed6db214c1710aacc82a327a00028d398a5791e318cc0d230d0e90c36"
+    },
+    {
       "path": "tests/check_export.py",
-      "sha256": "33df5ce6e615ff24c3bb29a9f7ffd85c69753642dec5eadf93dd37ff79ad2c1d"
+      "sha256": "dedf83bb7c1ce245843c35825292a334ace5e81d91b1a1eb52ffa6d553d68d61"
     },
     {
       "path": "tests/evidence/breeze-adapter-tests.json",
@@ -609,8 +850,12 @@
       "sha256": "98a814154505eca496c2babd0d69847539c4e129c90f6d5154ba15b360dbcd4b"
     },
     {
+      "path": "tests/evidence/v2.0-default-assets.json",
+      "sha256": "88e47e1497103a3e6cc6e77ed37c0d37bb8a31c23bf8c6cabe4d318ac86893f7"
+    },
+    {
       "path": "tests/run_checks.py",
-      "sha256": "d8033ceb39dc1e40d06e5a01bb964725882f07c937d7c6a40751f3a664c8d13e"
+      "sha256": "1a214a5592baf8cd292fe8a3ae6f7c148b86c33ed4a0b7faa7541395c63a5131"
     },
     {
       "path": "tests/test_audio_tempo.py",
@@ -625,8 +870,12 @@
       "sha256": "24e42b34d61baf400fc4ffc29ce1178bd6c787d27b3a7536f9f66cb02afd27a2"
     },
     {
+      "path": "tests/test_default_transport.py",
+      "sha256": "a029dc1aa3be17d065ff25a42838d2adbd9a6f07d7a5d6eef8386b5e9e088e20"
+    },
+    {
       "path": "tests/test_generic_defaults.py",
-      "sha256": "1d69a762918305b43c89a27ad0608fd7f6078ed646dfa308a1cebf7ed558ad86"
+      "sha256": "b32546f4ba30366060e402c5f23123effd30caa1259fabbeccee289c5d4ab6e6"
     },
     {
       "path": "tests/test_providers.py",
@@ -634,7 +883,7 @@
     },
     {
       "path": "tests/test_setup.py",
-      "sha256": "c038d9ded96e51bb1b9c445aaac05f434f0e8783e0473e9cebef553b52897817"
+      "sha256": "a68f4eb63d449e17d6d816afcfad26ae4583e5045ff25887a6f103339a980383"
     },
     {
       "path": "tests/test_teaching.py",
@@ -650,7 +899,7 @@
     },
     {
       "path": "使用与验证.txt",
-      "sha256": "7eee354e428230f80cbceb9d0bde96be088f6353a6de4917326d520c706c4e05"
+      "sha256": "b4ccd3811364666567e999117ecfba333b1e280417e8f5b03d27753bac5344c8"
     },
     {
       "path": "安装环境.cmd",
@@ -666,7 +915,7 @@
     },
     {
       "path": "验收记录.json",
-      "sha256": "398b48161371dd29d91a55fdf4545b242006df8f9aa8929e439293e32317d10f"
+      "sha256": "f5d12235245b9aa6350474028491369e37a5c763aeee736773bd70a7a5906377"
     }
   ]
 }

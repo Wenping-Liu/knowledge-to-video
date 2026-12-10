@@ -1,9 +1,7 @@
-# License scope and third party materials
+# License scope and default teaching assets
 
-The repository's original code and Skill documentation are released under the MIT License in LICENSE. Third-party software, models, weights, textbooks, provider services, logos and user-supplied character assets keep their own licenses. The MIT grant does not relicense them.
+Original repository code and Skill documentation are MIT licensed. This does not relicense third-party models, software, characters, logos, backgrounds or textbooks.
 
-The default Skill and project configuration are institution-neutral. They do not bundle MetaX (沐曦) background source images, logos or XiXi character source assets. Users supply their own authorized avatar, mouth sprites and optional PPT background. Solid-color backgrounds are supported as a neutral choice.
+The maintainer instructed inclusion of the XiXi (曦曦) cartoon frame sequence, five mouth sprites, tracking coordinates and MetaX purple opening/body/closing templates as the default teaching asset pack on 2026-12-10. They are listed with hashes in assets/defaults/manifest.json. They retain their respective rights; no trademark ownership or endorsement is implied. See assets/defaults/NOTICE.md. Users may explicitly replace them or choose the institution-neutral generic profile.
 
-MetaX educational courses were used as a local production test case: XiXi/CC character, Qwen3-TTS Serena voice and user-authorized branded assembly. Public current video is the clean knowledge-animation track, not the branded composite. Historical reference images may show prior course materials or characters; they remain references rather than default assets and retain their respective rights. Test evidence does not claim measured classroom outcomes.
-
-Upstream references and their distinct roles are documented in references/15-defaults-and-examples.md. Qwen3-TTS and MLX Audio models and code require their own license review. Azure Speech and BreezeBlue are optional external services subject to account terms. Original textbooks, private source assets, keys and model weights are not bundled.
+Default narration uses Qwen3-TTS 12Hz 1.7B CustomVoice Serena. Model weights are installed separately under their model license. No keys, private runtime settings, old lesson scripts, old speech audio, textbook originals or cached course movies are included in the default pack.

@@ -7,7 +7,8 @@ SCHEMA_VERSION=1
 MEDIA_TYPES={'audio':('audio/', '配音'), 'image':('image/', '图片'), 'video':('video/', '案例视频')}
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    p=json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    return expand_embedded(p) if isinstance(p,dict) and 'embeddedAssets' in p and 'scenes' in p else p
 
 def write(path, data):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
@@ -179,3 +180,24 @@ def validate(p,root,require_audio=False):
             if kind=='audio' and owner.get('sha256') and owner['sha256']!=sha(raw):errors.append('音频指纹不一致')
     except (ValueError,OSError,KeyError) as e:errors.append(str(e))
     return errors
+
+def expand_embedded(p):
+    q=copy.deepcopy(p);assets=q.pop('embeddedAssets',{})
+    for owner,key,kind in media_refs(q):
+        value=owner[key]
+        if value.startswith('asset://'):
+            value=assets.get(value[8:])
+            if not isinstance(value,str) or not value.startswith('data:'):raise ValueError('内嵌素材索引缺失')
+            owner[key]=value
+    return q
+
+def compact_embedded(p):
+    q=copy.deepcopy(p);seen={};assets={}
+    for owner,key,kind in media_refs(q):
+        value=owner[key]
+        if not value.startswith('data:'):continue
+        if value not in seen:
+            aid='m'+str(len(seen));seen[value]=aid;assets[aid]=value
+        owner[key]='asset://'+seen[value]
+    q['embeddedAssets']=assets
+    return q
